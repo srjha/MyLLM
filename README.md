@@ -83,6 +83,8 @@ python generate.py --prompt "ROMEO:" --max-new-tokens 200
 
 ## How it works
 
+For the full design (tokenizer, model, training, data sources and back office), see [docs/DESIGN.md](docs/DESIGN.md).
+
 | File | What it does |
 | --- | --- |
 | `myllm/tokenizer.py` | Byte-level BPE tokenizer: learns merges from raw bytes |
