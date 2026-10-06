@@ -27,8 +27,8 @@
         <div class="segmented" id="source-picker">
           <button type="button" data-source="file" class="active">File</button>
           <button type="button" data-source="url">URL</button>
-          <button type="button" data-source="kafka">Kafka topic</button>
-          <button type="button" data-source="db">Database table</button>
+          <button type="button" data-source="kafka">Kafka topics</button>
+          <button type="button" data-source="db">Database tables</button>
         </div>
 
         <div class="source-fields" data-source="file">
@@ -49,16 +49,17 @@
         <div class="source-fields" data-source="kafka" hidden>
           <div class="row">
             <label>Bootstrap servers <input name="bootstrap_servers"></label>
-            <label>Topic <input name="topic"></label>
+            <label>Topics <input name="topics" placeholder="orders, reviews, chat-logs"></label>
           </div>
+          <p class="hint">Separate several topics with commas. Each is read from the beginning until it is idle for the timeout.
+            JSON messages are turned into text automatically: identifiers are dropped, long text becomes the body and short fields its heading.</p>
           <div class="row">
-            <label>JSON field <span class="opt">optional</span>
-              <input name="json_field" placeholder="e.g. body or payload.text">
-            </label>
-            <label>Max messages <input name="max_messages" type="number" min="1" value="100000"></label>
+            <label>Max messages per topic <input name="max_messages" type="number" min="1" value="100000"></label>
             <label>Idle timeout (s) <input name="timeout_s" type="number" min="1" max="300" value="10"></label>
+            <label>Only this JSON field <span class="opt">optional</span>
+              <input name="json_field" placeholder="e.g. payload.text">
+            </label>
           </div>
-          <p class="hint">Reads the topic from the beginning and stops when it is idle for the timeout.</p>
         </div>
 
         <div class="source-fields" data-source="db" hidden>
@@ -69,11 +70,15 @@
             </div>
           </label>
           <div class="row">
-            <label>Table <select name="table"><option value="">Load tables first</option></select></label>
-            <label>Max rows <input name="max_rows" type="number" min="1" value="1000000"></label>
+            <label>Tables <span class="opt">blank = all tables</span>
+              <input name="tables" placeholder="customers, orders, reviews">
+            </label>
+            <label>Max rows per table <input name="max_rows" type="number" min="1" value="1000000"></label>
           </div>
-          <fieldset class="columns" id="column-list"><legend>Columns</legend><p class="hint">Pick a table.</p></fieldset>
-          <p class="hint">Each row becomes one line of training text, with the chosen columns joined by ": ".</p>
+          <div class="chips" id="table-chips" hidden></div>
+          <p class="hint">Separate several tables with commas (schema.table works too). Every column is read; each row is turned into text
+            automatically: identifiers are dropped, long text becomes the body and short fields its heading, and purely structured rows
+            become "column: value" lines.</p>
         </div>
 
         <h2>Model</h2>

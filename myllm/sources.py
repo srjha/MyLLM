@@ -80,54 +80,180 @@ def fetch_url(url, timeout=30):
     return text
 
 
-def _extract_field(value, field):
-    if not field:
-        return value
+# ---------- turning records into text ----------
+
+# Columns/keys that identify a record rather than describe it; they only add noise to training text.
+_SKIP_KEYS = {"id", "uuid", "guid", "created_at", "updated_at", "modified_at", "deleted_at"}
+LONG_TEXT = 60  # strings longer than this (or multi-line) are treated as the record's body
+
+
+def _skip_key(key):
+    k = key.lower()
+    return k in _SKIP_KEYS or k.endswith("_id") or k.endswith("_uuid")
+
+
+def _flatten(obj, prefix=""):
+    """Flatten nested dicts to dotted keys; lists become comma-separated values."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _flatten(v, f"{prefix}.{k}" if prefix else str(k))
+    elif isinstance(obj, list):
+        if all(not isinstance(x, (dict, list)) for x in obj):
+            yield prefix, ", ".join(str(x) for x in obj if x is not None)
+        else:
+            for i, x in enumerate(obj):
+                yield from _flatten(x, f"{prefix}.{i}")
+    else:
+        yield prefix, obj
+
+
+def _fields(record):
+    """(key, text, is_string) for the fields worth keeping: no identifiers, empty values or binary data."""
+    out = []
+    for key, value in _flatten(record):
+        if value is None or isinstance(value, (bytes, bytearray, memoryview)) or _skip_key(key.split(".")[-1]):
+            continue
+        text = value.strip() if isinstance(value, str) else str(value)
+        if text:
+            out.append((key, text, isinstance(value, str)))
+    return out
+
+
+def _body_keys(rows):
+    """Keys holding free text: always strings, and at least one value is long or multi-line."""
+    seen, non_str, long_ = set(), set(), set()
+    for fields in rows:
+        for key, text, is_str in fields:
+            seen.add(key)
+            if not is_str:
+                non_str.add(key)
+            elif len(text) > LONG_TEXT or "\n" in text:
+                long_.add(key)
+    return long_ - non_str
+
+
+def _render(fields, body_keys):
+    bodies = [t for k, t, _ in fields if k in body_keys]
+    if not bodies:
+        return ", ".join(f"{k}: {t}" for k, t, _ in fields)
+    heading = [t if is_str else f"{k}: {t}" for k, t, is_str in fields if k not in body_keys]
+    body = "\n".join(bodies)
+    return f"{', '.join(heading)}:\n{body}" if heading else body
+
+
+def records_to_text(records):
+    """Render rows / JSON objects from one table or topic as training text, whatever their columns.
+
+    Columns are classified once for the whole set, so every record gets the same shape:
+    - Identifier columns (id, *_id, bookkeeping timestamps), empty values and binary data are dropped.
+    - Free-text columns (strings that are long or multi-line somewhere in the set) form the body,
+      and the other fields become its heading: {"speaker": "ROMEO", "line": "..."} -> "ROMEO:\n...".
+    - Records with no free text are structured data, written as "key: value, key: value".
+    """
+    rows = [_fields(r) for r in records]
+    keys = _body_keys(rows)
+    return [_render(f, keys) for f in rows if f]
+
+
+def record_to_text(record):
+    """records_to_text for a single record."""
+    texts = records_to_text([record])
+    return texts[0] if texts else ""
+
+
+def _join_records(texts):
+    # Blank lines between multi-line records keep them apart; one-liners stay one per line.
+    sep = "\n\n" if any("\n" in t for t in texts) else "\n"
+    return sep.join(texts)
+
+
+def decode_message(raw, json_field=None):
+    """Decode a Kafka message into a str (plain text or the chosen JSON field) or a dict (JSON object)."""
+    value = raw.decode("utf-8", errors="replace")
     try:
         obj = json.loads(value)
     except json.JSONDecodeError:
-        return value
-    for key in field.split("."):
-        obj = obj.get(key) if isinstance(obj, dict) else None
-    return obj if isinstance(obj, str) else (json.dumps(obj) if obj is not None else "")
+        return value.strip()
+    if json_field:
+        for key in json_field.split("."):
+            obj = obj.get(key) if isinstance(obj, dict) else None
+        return obj.strip() if isinstance(obj, str) else (json.dumps(obj) if obj is not None else "")
+    if isinstance(obj, dict):
+        return obj
+    if isinstance(obj, list):
+        return {"items": obj}
+    return str(obj)
 
 
-def read_kafka(bootstrap_servers, topic, max_messages=100_000, timeout_s=10, json_field=None):
-    """Read a topic from the beginning. Stops at max_messages or after timeout_s with no new messages.
+def _render_mixed(items):
+    """Render decoded messages in order; JSON objects are rendered together so they share one shape."""
+    objects = [i for i in items if isinstance(i, dict)]
+    rendered = iter(records_to_text(objects))
+    keep = [bool(_fields(i)) if isinstance(i, dict) else bool(i) for i in items]
+    return [next(rendered) if isinstance(i, dict) else i for i, k in zip(items, keep) if k]
 
-    json_field: for JSON messages, the (dot-separated) field holding the text, e.g. "body" or "payload.text".
+
+def split_names(value):
+    """'a, b,,c ' -> ['a', 'b', 'c'] (also accepts a list)."""
+    items = value if isinstance(value, list) else str(value or "").split(",")
+    return [s.strip() for s in items if s and s.strip()]
+
+
+# ---------- Kafka ----------
+
+def read_kafka(bootstrap_servers, topics, max_messages=100_000, timeout_s=10, json_field=None):
+    """Read one or more topics from the beginning, one topic after another.
+
+    Each topic stops at max_messages or after timeout_s with no new messages. JSON messages are
+    rendered with record_to_text; json_field (dotted path) uses only that field instead.
     """
     from kafka import KafkaConsumer
     from kafka.errors import KafkaError
 
+    topics = split_names(topics)
+    if not topics:
+        raise SourceError("give at least one topic")
+    servers = split_names(bootstrap_servers)
     try:
-        consumer = KafkaConsumer(
-            topic,
-            bootstrap_servers=[s.strip() for s in bootstrap_servers.split(",")],
-            auto_offset_reset="earliest",
-            enable_auto_commit=False,
-            group_id=None,
-            consumer_timeout_ms=int(timeout_s * 1000),
-        )
+        probe = KafkaConsumer(bootstrap_servers=servers, request_timeout_ms=15000)
+        existing = probe.topics()
+        probe.close()
     except KafkaError as e:
         raise SourceError(f"could not connect to Kafka at {bootstrap_servers}: {e}") from e
+    missing = [t for t in topics if t not in existing]
+    if missing:
+        available = ", ".join(sorted(t for t in existing if not t.startswith("__"))) or "none"
+        raise SourceError(f"topic(s) not found: {', '.join(missing)}. Available: {available}")
 
-    texts, size = [], 0
-    try:
-        for msg in consumer:
-            if msg.value is None:
-                continue
-            text = _extract_field(msg.value.decode("utf-8", errors="replace"), json_field)
-            texts.append(text)
-            size += len(text)
-            if len(texts) >= max_messages or size > MAX_BYTES:
-                break
-    finally:
-        consumer.close()
-    if not texts:
-        raise SourceError(f"no messages read from topic {topic!r} within {timeout_s}s")
-    return "\n".join(texts)
+    parts, size = [], 0
+    for topic in topics:
+        consumer = KafkaConsumer(
+            topic, bootstrap_servers=servers, auto_offset_reset="earliest", enable_auto_commit=False,
+            group_id=None, consumer_timeout_ms=int(timeout_s * 1000),
+        )
+        items, count = [], 0
+        try:
+            for msg in consumer:
+                if msg.value is None:
+                    continue
+                items.append(decode_message(msg.value, json_field))
+                count += 1
+                size += len(msg.value)
+                if count >= max_messages or size > MAX_BYTES:
+                    break
+        finally:
+            consumer.close()
+        texts = _render_mixed(items)
+        if texts:
+            parts.append(_join_records(texts))
+        if size > MAX_BYTES:
+            break
+    if not parts:
+        raise SourceError(f"no messages read from {', '.join(topics)} within {timeout_s}s")
+    return "\n\n".join(parts)
 
+
+# ---------- databases ----------
 
 def _engine(db_url):
     from sqlalchemy import create_engine
@@ -139,7 +265,7 @@ def _engine(db_url):
 
 
 def list_tables(db_url):
-    """Return {table_name: [text-like column names]} for the UI pickers."""
+    """Return {table_name: [column names]} for the default schema."""
     from sqlalchemy import inspect
 
     try:
@@ -151,30 +277,52 @@ def list_tables(db_url):
         raise SourceError(f"could not read database: {e}") from e
 
 
-def read_table(db_url, table, columns, max_rows=1_000_000):
-    """Read the given columns of a table; each row becomes one line, columns joined by ': '."""
-    from sqlalchemy import MetaData, Table, select
+def read_tables(db_url, tables=None, max_rows=1_000_000):
+    """Read every column of one or more tables (all tables in the default schema if none given).
+
+    Names may be schema-qualified ("sales.orders"). Each row is rendered with record_to_text.
+    """
+    from sqlalchemy import MetaData, Table, inspect, select
 
     engine = _engine(db_url)
+    names = split_names(tables)
     try:
-        tbl = Table(table, MetaData(), autoload_with=engine)
+        insp = inspect(engine)
+        if not names:
+            names = insp.get_table_names()
+            if not names:
+                raise SourceError("the database has no tables")
+        missing = []
+        for name in names:
+            schema, _, table = name.rpartition(".")
+            if table not in insp.get_table_names(schema=schema or None):
+                missing.append(name)
+    except SourceError:
+        raise
     except Exception as e:
-        raise SourceError(f"could not load table {table!r}: {e}") from e
-    unknown = [c for c in columns if c not in tbl.c]
-    if unknown or not columns:
-        raise SourceError(f"unknown columns {unknown}; table has {list(tbl.c.keys())}")
+        raise SourceError(f"could not read database: {e}") from e
+    if missing:
+        raise SourceError(f"table(s) not found: {', '.join(missing)}. Available: {', '.join(insp.get_table_names()) or 'none'}")
 
-    lines, size = [], 0
+    parts, size = [], 0
     try:
         with engine.connect() as conn:
-            for row in conn.execute(select(*(tbl.c[c] for c in columns)).limit(max_rows)):
-                line = ": ".join(str(v) for v in row if v is not None)
-                lines.append(line)
-                size += len(line)
+            for name in names:
+                schema, _, table = name.rpartition(".")
+                tbl = Table(table, MetaData(), schema=schema or None, autoload_with=engine)
+                records = []
+                for row in conn.execute(select(tbl).limit(max_rows)).mappings():
+                    records.append(dict(row))
+                    size += sum(len(str(v)) for v in row.values() if v is not None)
+                    if size > MAX_BYTES:
+                        break
+                texts = records_to_text(records)
+                if texts:
+                    parts.append(_join_records(texts))
                 if size > MAX_BYTES:
                     break
     except Exception as e:
         raise SourceError(f"query failed: {e}") from e
-    if not lines:
-        raise SourceError(f"table {table!r} has no rows")
-    return "\n".join(lines)
+    if not parts:
+        raise SourceError(f"no rows found in {', '.join(names)}")
+    return "\n\n".join(parts)

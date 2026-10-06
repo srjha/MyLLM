@@ -1,9 +1,11 @@
 """Load demo data so every source in the back office has something to learn from.
 
-- Kafka: one message per speech from datasets/tinyshakespeare.txt, as JSON {"speaker", "text"}.
-- Database: table shakespeare_lines(id, speaker, line), one row per speech.
+- Kafka topic myllm-demo: one message per speech from datasets/tinyshakespeare.txt, as JSON {"speaker", "text"}.
+- Kafka topic myllm-speakers: one structured message per character {"name", "speeches", "words"}.
+- Database: tables shakespeare_lines(id, speaker, line), one row per speech, and
+  speakers(id, name, speeches, words), one row per character.
 
-Both steps are skipped when the data is already there, so it is safe to run repeatedly.
+Each topic/table is skipped when it already has data, so it is safe to run repeatedly.
 """
 
 import json
@@ -14,6 +16,7 @@ import time
 TEXT_PATH = os.environ.get("SEED_TEXT", "datasets/tinyshakespeare.txt")
 KAFKA_BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "localhost:9092")
 KAFKA_TOPIC = os.environ.get("KAFKA_TOPIC", "myllm-demo")
+SPEAKERS_TOPIC = os.environ.get("KAFKA_SPEAKERS_TOPIC", "myllm-speakers")
 DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///demo.db")
 
 
@@ -38,33 +41,46 @@ def retry(what, fn, attempts=30, delay=2):
             time.sleep(delay)
 
 
+def speaker_stats(rows):
+    stats = {}
+    for speaker, text in rows:
+        s = stats.setdefault(speaker, {"name": speaker, "speeches": 0, "words": 0})
+        s["speeches"] += 1
+        s["words"] += len(text.split())
+    return sorted(stats.values(), key=lambda s: -s["words"])
+
+
 def seed_kafka(rows):
     from kafka import KafkaConsumer, KafkaProducer, TopicPartition
     from kafka.admin import KafkaAdminClient, NewTopic
     from kafka.errors import TopicAlreadyExistsError
 
+    topics = {
+        KAFKA_TOPIC: [{"speaker": s, "text": t} for s, t in rows],
+        SPEAKERS_TOPIC: speaker_stats(rows),
+    }
     admin = retry("kafka", lambda: KafkaAdminClient(bootstrap_servers=KAFKA_BOOTSTRAP))
-    try:
-        admin.create_topics([NewTopic(KAFKA_TOPIC, num_partitions=1, replication_factor=1)])
-    except TopicAlreadyExistsError:
-        pass
-    finally:
-        admin.close()
+    for topic in topics:
+        try:
+            admin.create_topics([NewTopic(topic, num_partitions=1, replication_factor=1)])
+        except TopicAlreadyExistsError:
+            pass
+    admin.close()
 
     consumer = KafkaConsumer(bootstrap_servers=KAFKA_BOOTSTRAP)
-    tp = TopicPartition(KAFKA_TOPIC, 0)
-    existing = consumer.end_offsets([tp])[tp]
-    consumer.close()
-    if existing:
-        print(f"kafka: topic {KAFKA_TOPIC!r} already has {existing} messages, skipping")
-        return
-
     producer = KafkaProducer(bootstrap_servers=KAFKA_BOOTSTRAP)
-    for speaker, text in rows:
-        producer.send(KAFKA_TOPIC, json.dumps({"speaker": speaker, "text": text}).encode("utf-8"))
-    producer.flush()
+    for topic, messages in topics.items():
+        tp = TopicPartition(topic, 0)
+        existing = consumer.end_offsets([tp])[tp]
+        if existing:
+            print(f"kafka: topic {topic!r} already has {existing} messages, skipping")
+            continue
+        for m in messages:
+            producer.send(topic, json.dumps(m).encode("utf-8"))
+        producer.flush()
+        print(f"kafka: wrote {len(messages)} messages to {topic!r}")
+    consumer.close()
     producer.close()
-    print(f"kafka: wrote {len(rows)} messages to {KAFKA_TOPIC!r}")
 
 
 def seed_db(rows):
@@ -72,18 +88,28 @@ def seed_db(rows):
 
     engine = create_engine(DATABASE_URL)
     meta = MetaData()
-    table = Table("shakespeare_lines", meta,
+    lines = Table("shakespeare_lines", meta,
                   Column("id", Integer, primary_key=True),
                   Column("speaker", Text, nullable=False),
                   Column("line", Text, nullable=False))
+    speakers = Table("speakers", meta,
+                     Column("id", Integer, primary_key=True),
+                     Column("name", Text, nullable=False),
+                     Column("speeches", Integer, nullable=False),
+                     Column("words", Integer, nullable=False))
     retry("database", lambda: meta.create_all(engine))
+    data = {
+        lines: [{"speaker": s, "line": t} for s, t in rows],
+        speakers: speaker_stats(rows),
+    }
     with engine.begin() as conn:
-        count = conn.execute(select(func.count()).select_from(table)).scalar()
-        if count:
-            print(f"db: shakespeare_lines already has {count} rows, skipping")
-            return
-        conn.execute(insert(table), [{"speaker": s, "line": t} for s, t in rows])
-    print(f"db: inserted {len(rows)} rows into shakespeare_lines")
+        for table, values in data.items():
+            count = conn.execute(select(func.count()).select_from(table)).scalar()
+            if count:
+                print(f"db: {table.name} already has {count} rows, skipping")
+                continue
+            conn.execute(insert(table), values)
+            print(f"db: inserted {len(values)} rows into {table.name}")
 
 
 def main():

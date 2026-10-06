@@ -56,9 +56,9 @@ def describe_source(src):
     if kind == "url":
         return f"url: {src['url']}"
     if kind == "kafka":
-        return f"kafka: {src['topic']} @ {src['bootstrap_servers']}"
+        return f"kafka: {', '.join(src['topics'])} @ {src['bootstrap_servers']}"
     if kind == "db":
-        return f"db: {src['table']} ({', '.join(src['columns'])})"
+        return f"db: {', '.join(src['tables']) or 'all tables'}"
     return kind
 
 
@@ -102,12 +102,11 @@ class JobManager:
             return sources.fetch_url(src["url"])
         if kind == "kafka":
             return sources.read_kafka(
-                src["bootstrap_servers"], src["topic"], max_messages=src.get("max_messages") or 100_000,
+                src["bootstrap_servers"], src["topics"], max_messages=src.get("max_messages") or 100_000,
                 timeout_s=src.get("timeout_s") or 10, json_field=src.get("json_field") or None,
             )
         if kind == "db":
-            return sources.read_table(src["db_url"], src["table"], src["columns"],
-                                      max_rows=src.get("max_rows") or 1_000_000)
+            return sources.read_tables(src["db_url"], src["tables"], max_rows=src.get("max_rows") or 1_000_000)
         raise sources.SourceError(f"unknown source type {kind!r}")
 
     def _worker(self):

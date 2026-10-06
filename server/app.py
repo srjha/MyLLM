@@ -50,18 +50,27 @@ class UrlSource(BaseModel):
 class KafkaSource(BaseModel):
     type: Literal["kafka"]
     bootstrap_servers: str = Field(min_length=1)
-    topic: str = Field(min_length=1)
-    json_field: str | None = None
+    topics: list[str] = Field(min_length=1)  # also accepts "a, b"
+    json_field: str | None = None  # optional: use only this field of JSON messages
     max_messages: int = Field(100_000, ge=1)
     timeout_s: float = Field(10, gt=0, le=300)
+
+    @field_validator("topics", mode="before")
+    @classmethod
+    def split_topics(cls, v):
+        return sources.split_names(v)
 
 
 class DbSource(BaseModel):
     type: Literal["db"]
     db_url: str = Field(min_length=1)
-    table: str = Field(min_length=1)
-    columns: list[str] = Field(min_length=1)
-    max_rows: int = Field(1_000_000, ge=1)
+    tables: list[str] = []  # also accepts "a, b"; empty means every table
+    max_rows: int = Field(1_000_000, ge=1)  # per table
+
+    @field_validator("tables", mode="before")
+    @classmethod
+    def split_tables(cls, v):
+        return sources.split_names(v)
 
 
 class TrainRequest(BaseModel):

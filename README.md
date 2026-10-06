@@ -35,8 +35,17 @@ Pick a data source, name the model and press **Train** (for a file) or **Learn**
 | --- | --- | --- |
 | **File** | A path relative to the `datasets/` folder (mounted at `/datasets`) | `tinyshakespeare.txt` |
 | **URL** | Any http(s) URL. HTML pages are reduced to their visible text | `https://www.gutenberg.org/cache/epub/1342/pg1342.txt` |
-| **Kafka topic** | Bootstrap servers and topic. Set "JSON field" if messages are JSON (dotted paths like `payload.text` work) | `kafka:9092`, topic `myllm-demo`, JSON field `text` |
-| **Database table** | A SQLAlchemy URL, then **Load tables**, a table and the columns to use. Each row becomes one line of text | `postgresql+psycopg2://myllm:myllm@postgres:5432/myllm`, table `shakespeare_lines` |
+| **Kafka topics** | Bootstrap servers and one or more topics, separated by commas. Each topic is read from the beginning | `kafka:9092`, topics `myllm-demo, myllm-speakers` |
+| **Database tables** | A SQLAlchemy URL and one or more tables, separated by commas. Leave Tables blank to read every table. **Load tables** shows the tables as chips you can click | `postgresql+psycopg2://myllm:myllm@postgres:5432/myllm`, tables blank |
+
+**No column picking.** Every column of every table, and every field of JSON Kafka messages, is read and turned into text automatically:
+
+- Identifier and bookkeeping columns (`id`, `*_id`, `created_at`, `updated_at`, and so on), empty values and binary data are dropped.
+- Columns holding free text (long or multi-line strings) become the body, and the other fields become its heading. A row `{speaker: "ROMEO", line: "But soft..."}` becomes `ROMEO:` followed by the line.
+- Rows with no free text are structured data, written as `name: GLOUCESTER, speeches: 211, words: 7023`.
+- Nested JSON is flattened (`user.name: Bo`). Plain-text Kafka messages are used as they are. If you only want one field of each JSON message, fill in "Only this JSON field".
+
+The demo seeds two topics (`myllm-demo` with speeches and `myllm-speakers` with per-character stats) and two matching tables (`shakespeare_lines` and `speakers`), so you can try learning from several at once.
 
 **Start from** lets you continue training an existing model on new data instead of starting fresh.
 

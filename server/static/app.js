@@ -67,38 +67,45 @@ async function loadConfig() {
   const cfg = await api("/api/config");
   $("#datasets-dir").textContent = cfg.datasets_dir;
   form.bootstrap_servers.value = cfg.kafka_bootstrap;
-  form.topic.value = cfg.kafka_topic;
+  form.topics.value = cfg.kafka_topic;
   form.db_url.value = cfg.database_url;
   const files = await api("/api/files");
   $("#file-list").replaceChildren(...files.map(f => el("option", { value: f.path }, `${fmtNum(f.bytes)}B`)));
   if (files.length && !form.path.value) form.path.value = files[0].path;
 }
 
-let tables = {};
+const splitNames = text => text.split(",").map(t => t.trim()).filter(Boolean);
+
 $("#load-tables").addEventListener("click", async () => {
   const status = $("#form-status");
   status.className = "status-text";
   status.textContent = "Loading tables…";
   try {
-    tables = await api("/api/db/tables", { method: "POST", body: { db_url: form.db_url.value } });
-    const names = Object.keys(tables);
-    form.table.replaceChildren(...(names.length ? names.map(t => el("option", { value: t }, t))
-                                                : [el("option", { value: "" }, "No tables found")]));
-    renderColumns();
-    status.textContent = `${names.length} table(s) found`;
+    const tables = await api("/api/db/tables", { method: "POST", body: { db_url: form.db_url.value } });
+    renderTableChips(tables);
+    status.textContent = `${Object.keys(tables).length} table(s) found`;
   } catch (e) {
     status.className = "status-text error";
     status.textContent = e.message;
   }
 });
-form.table.addEventListener("change", renderColumns);
 
-function renderColumns() {
-  const cols = tables[form.table.value] || [];
-  const box = $("#column-list");
-  box.replaceChildren(el("legend", {}, "Columns"),
-    ...(cols.length ? cols.map(c => el("label", {}, el("input", { type: "checkbox", value: c, checked: c !== "id" }), c))
-                    : [el("p", { class: "hint" }, "Pick a table.")]));
+// Clicking a chip adds/removes that table in the comma-separated "Tables" field.
+function renderTableChips(tables) {
+  const box = $("#table-chips");
+  const chosen = new Set(splitNames(form.tables.value));
+  const names = Object.keys(tables);
+  box.hidden = false;
+  box.replaceChildren(
+    el("span", { class: "muted" }, names.length ? "Click to add or remove (none selected = all tables):" : "No tables found."),
+    ...names.map(t => el("button", {
+      type: "button", class: `chip${chosen.has(t) ? " on" : ""}`, title: tables[t].join(", "),
+      onclick: () => {
+        const cur = splitNames(form.tables.value);
+        form.tables.value = (cur.includes(t) ? cur.filter(x => x !== t) : [...cur, t]).join(", ");
+        renderTableChips(tables);
+      },
+    }, t, el("small", {}, `${tables[t].length} cols`))));
 }
 
 function buildSource() {
@@ -107,12 +114,11 @@ function buildSource() {
     case "file": return { type: "file", path: v("path") };
     case "url": return { type: "url", url: v("url") };
     case "kafka": return {
-      type: "kafka", bootstrap_servers: v("bootstrap_servers"), topic: v("topic"),
+      type: "kafka", bootstrap_servers: v("bootstrap_servers"), topics: splitNames(v("topics")),
       json_field: v("json_field") || null, max_messages: +v("max_messages"), timeout_s: +v("timeout_s"),
     };
     case "db": return {
-      type: "db", db_url: v("db_url"), table: v("table"), max_rows: +v("max_rows"),
-      columns: $$("#column-list input:checked").map(i => i.value),
+      type: "db", db_url: v("db_url"), tables: splitNames(v("tables")), max_rows: +v("max_rows"),
     };
   }
 }

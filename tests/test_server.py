@@ -1,4 +1,4 @@
-"""Back-office API tests: file, URL and database sources end to end, plus chat. Kafka is covered by test_sources."""
+"""Back-office API tests: file, URL and database sources end to end, plus chat. Kafka reading is covered by test_sources."""
 
 import importlib
 import threading
@@ -97,25 +97,36 @@ def test_learn_from_url(client):
     assert job["status"] == "done", job["logs"]
 
 
-def test_learn_from_database_table(client, tmp_path):
+def test_learn_from_database_tables(client, tmp_path):
     db_url = f"sqlite:///{tmp_path / 'demo.db'}"
     engine = create_engine(db_url)
     with engine.begin() as conn:
         conn.execute(text("CREATE TABLE lines (id INTEGER PRIMARY KEY, speaker TEXT, line TEXT)"))
+        conn.execute(text("CREATE TABLE speakers (id INTEGER PRIMARY KEY, name TEXT, speeches INTEGER)"))
         for block in CORPUS.strip().split("\n\n"):
             speaker, line = block.split("\n", 1)
             conn.execute(text("INSERT INTO lines (speaker, line) VALUES (:s, :l)"), {"s": speaker[:-1], "l": line})
+        conn.execute(text("INSERT INTO speakers (name, speeches) VALUES ('MENENIUS', 120), ('First Citizen', 120)"))
 
     tables = client.post("/api/db/tables", json={"db_url": db_url}).json()
-    assert tables == {"lines": ["id", "speaker", "line"]}
+    assert tables == {"lines": ["id", "speaker", "line"], "speakers": ["id", "name", "speeches"]}
 
-    src = {"type": "db", "db_url": db_url, "table": "lines", "columns": ["speaker", "line"]}
-    job = wait_for(client, client.post("/api/train", json={"source": src, "model_name": "db", **FAST}).json()["id"])
-    assert job["status"] == "done", job["logs"]
+    # Comma-separated string and blank (= all tables) are both accepted.
+    for name, tables_value in (("db", "lines, speakers"), ("db-all", "")):
+        src = {"type": "db", "db_url": db_url, "tables": tables_value}
+        job = wait_for(client, client.post("/api/train", json={"source": src, "model_name": name, **FAST}).json()["id"])
+        assert job["status"] == "done", job["logs"]
+    sources_by_name = {m["name"]: m["source"] for m in client.get("/api/models").json()}
+    assert sources_by_name == {"db": "db: lines, speakers", "db-all": "db: all tables"}
 
-    bad = {**src, "columns": ["nope"]}
+    bad = {"type": "db", "db_url": db_url, "tables": ["lines", "nope"]}
     job = wait_for(client, client.post("/api/train", json={"source": bad, "model_name": "db2", **FAST}).json()["id"])
-    assert job["status"] == "failed" and "unknown columns" in job["error"]
+    assert job["status"] == "failed" and "not found: nope" in job["error"]
+
+
+def test_kafka_topics_are_required(client):
+    src = {"type": "kafka", "bootstrap_servers": "localhost:1", "topics": " , "}
+    assert client.post("/api/train", json={"source": src, "model_name": "k", **FAST}).status_code == 422
 
 
 def test_cancel_keeps_best_checkpoint(client):
