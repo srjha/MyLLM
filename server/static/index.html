@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLLM Back Office</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%233b5bdb%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">MyLLM <span>back office</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="train" class="active">Train</button>
+    <button role="tab" data-tab="jobs">Jobs</button>
+    <button role="tab" data-tab="models">Models</button>
+    <button role="tab" data-tab="chat">Chat</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= TRAIN ================= -->
+  <section id="tab-train" class="tab active">
+    <div class="grid2">
+      <form id="train-form" class="card" autocomplete="off">
+        <h2>Data source</h2>
+        <div class="segmented" id="source-picker">
+          <button type="button" data-source="file" class="active">File</button>
+          <button type="button" data-source="url">URL</button>
+          <button type="button" data-source="kafka">Kafka topic</button>
+          <button type="button" data-source="db">Database table</button>
+        </div>
+
+        <div class="source-fields" data-source="file">
+          <label>File path
+            <input name="path" list="file-list" placeholder="tinyshakespeare.txt">
+            <datalist id="file-list"></datalist>
+          </label>
+          <p class="hint">Relative to <code id="datasets-dir">datasets/</code>. Put files in the <code>datasets</code> folder next to <code>docker-compose.yml</code>.</p>
+        </div>
+
+        <div class="source-fields" data-source="url" hidden>
+          <label>URL
+            <input name="url" type="url" placeholder="https://www.gutenberg.org/cache/epub/1342/pg1342.txt">
+          </label>
+          <p class="hint">Plain text is used as is; HTML pages are reduced to their visible text.</p>
+        </div>
+
+        <div class="source-fields" data-source="kafka" hidden>
+          <div class="row">
+            <label>Bootstrap servers <input name="bootstrap_servers"></label>
+            <label>Topic <input name="topic"></label>
+          </div>
+          <div class="row">
+            <label>JSON field <span class="opt">optional</span>
+              <input name="json_field" placeholder="e.g. body or payload.text">
+            </label>
+            <label>Max messages <input name="max_messages" type="number" min="1" value="100000"></label>
+            <label>Idle timeout (s) <input name="timeout_s" type="number" min="1" max="300" value="10"></label>
+          </div>
+          <p class="hint">Reads the topic from the beginning and stops when it is idle for the timeout.</p>
+        </div>
+
+        <div class="source-fields" data-source="db" hidden>
+          <label>Database URL
+            <div class="inline">
+              <input name="db_url">
+              <button type="button" id="load-tables" class="secondary">Load tables</button>
+            </div>
+          </label>
+          <div class="row">
+            <label>Table <select name="table"><option value="">Load tables first</option></select></label>
+            <label>Max rows <input name="max_rows" type="number" min="1" value="1000000"></label>
+          </div>
+          <fieldset class="columns" id="column-list"><legend>Columns</legend><p class="hint">Pick a table.</p></fieldset>
+          <p class="hint">Each row becomes one line of training text, with the chosen columns joined by ": ".</p>
+        </div>
+
+        <h2>Model</h2>
+        <div class="row">
+          <label>Model name <input name="model_name" required pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,63}" value="my-model"></label>
+          <label>Start from
+            <select name="base_model"><option value="">New model</option></select>
+          </label>
+        </div>
+        <div class="row" id="new-model-fields">
+          <label>Size
+            <select name="preset">
+              <option value="tiny">tiny (0.9M params, CPU friendly)</option>
+              <option value="small">small (11M params, use a GPU)</option>
+            </select>
+          </label>
+          <label>Vocabulary size <input name="vocab_size" type="number" min="256" max="8192" value="512"></label>
+        </div>
+        <div class="row">
+          <label>Training steps <input name="max_steps" type="number" min="10" max="200000" value="1500"></label>
+        </div>
+        <p class="hint" id="continue-hint" hidden>Continues training the chosen model on the new data. Its tokenizer and size are kept.</p>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn">Train</button>
+          <span id="form-status" class="status-text" role="status"></span>
+        </div>
+      </form>
+
+      <div class="card" id="live-job">
+        <h2>Current job</h2>
+        <div id="live-empty" class="empty">Start a job to watch it train here.</div>
+        <div id="live-body" hidden>
+          <div class="job-head">
+            <div>
+              <div class="job-title" id="live-title"></div>
+              <div class="muted" id="live-source"></div>
+            </div>
+            <span class="badge" id="live-status"></span>
+          </div>
+          <div class="progress"><div id="live-progress"></div></div>
+          <div class="stats" id="live-stats"></div>
+          <div class="chart" id="live-chart"></div>
+          <pre class="log" id="live-log"></pre>
+          <div class="actions"><button type="button" class="danger" id="live-cancel">Stop</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOBS ================= -->
+  <section id="tab-jobs" class="tab">
+    <div class="card">
+      <h2>Training jobs</h2>
+      <table class="table">
+        <thead><tr><th>#</th><th>Model</th><th>Source</th><th>Status</th><th>Progress</th><th>Val loss</th><th></th></tr></thead>
+        <tbody id="jobs-body"></tbody>
+      </table>
+      <div class="empty" id="jobs-empty">No jobs yet.</div>
+    </div>
+  </section>
+
+  <!-- ================= MODELS ================= -->
+  <section id="tab-models" class="tab">
+    <div class="card">
+      <h2>Models</h2>
+      <table class="table">
+        <thead><tr><th>Name</th><th>Source</th><th>Params</th><th>Tokens</th><th>Val loss</th><th>Created</th><th></th></tr></thead>
+        <tbody id="models-body"></tbody>
+      </table>
+      <div class="empty" id="models-empty">No trained models yet.</div>
+    </div>
+  </section>
+
+  <!-- ================= CHAT ================= -->
+  <section id="tab-chat" class="tab">
+    <div class="chat-layout">
+      <aside class="card chat-settings">
+        <h2>Settings</h2>
+        <label>Model <select id="chat-model"></select></label>
+        <label>Temperature <output id="temp-out">0.8</output>
+          <input type="range" id="chat-temp" min="0.1" max="1.5" step="0.1" value="0.8">
+        </label>
+        <label>Max new tokens <input type="number" id="chat-max" min="1" max="2000" value="200"></label>
+        <label>Top-k <input type="number" id="chat-topk" min="1" max="1000" value="50"></label>
+        <button type="button" class="secondary" id="chat-clear">Clear chat</button>
+        <p class="hint">These models are trained from scratch on your data. They continue text in the style they learned; they don't follow instructions or know facts.</p>
+      </aside>
+      <div class="card chat-main">
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <div class="empty" id="chat-empty">Pick a model and type a message. The model continues your text.</div>
+        </div>
+        <form id="chat-form" class="chat-input">
+          <textarea id="chat-text" rows="2" placeholder="Type a message… (Enter to send, Shift+Enter for a new line)"></textarea>
+          <button type="submit" id="chat-send">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

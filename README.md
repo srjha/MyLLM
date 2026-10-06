@@ -1,39 +1,92 @@
 # MyLLM
 
-A small GPT-style language model built from scratch in PyTorch. Every part of the pipeline is written by hand:
-
-| File | What it does |
-| --- | --- |
-| `myllm/tokenizer.py` | Byte-level BPE tokenizer: learns merges from raw bytes, encodes and decodes text |
-| `myllm/model.py` | Decoder-only transformer: token and position embeddings, causal multi-head self-attention, MLP, pre-norm residual blocks, weight tying, sampling |
-| `prepare_data.py` | Downloads a corpus (Tiny Shakespeare by default), trains the tokenizer, writes `train.bin` and `val.bin` |
-| `train.py` | Training loop: AdamW, warmup plus cosine learning-rate schedule, gradient clipping, periodic eval, checkpointing |
-| `generate.py` | Loads a checkpoint and samples text with temperature and top-k |
+A small GPT-style language model built from scratch in PyTorch, with a back-office web UI to train it on your own data and a chat tab to try it.
 
 ## Quick start
 
-```bash
-pip install -r requirements.txt
+You need Docker with Compose.
 
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:8000**.
+
+![Train tab](docs/train.png)
+
+This starts four services:
+
+| Service | What it is |
+| --- | --- |
+| `app` | The back office (FastAPI and a plain JS UI) and the training worker |
+| `kafka` | Single-node Apache Kafka (KRaft). Reachable from your machine at `localhost:29092` |
+| `postgres` | PostgreSQL 16. Reachable from your machine at `localhost:5433` (user, password and database are all `myllm`) |
+| `seed` | Runs once: loads demo data (Shakespeare speeches) into Kafka and Postgres, then exits |
+
+Trained models are stored in the `models` Docker volume, so they survive restarts.
+
+## Back office
+
+### Train tab
+
+Pick a data source, name the model and press **Train** (for a file) or **Learn** (for the other sources). The right-hand panel shows live progress: a loss chart, stats and logs. You can stop a job at any time; the best checkpoint so far is kept.
+
+| Source | What to enter | Demo value |
+| --- | --- | --- |
+| **File** | A path relative to the `datasets/` folder (mounted at `/datasets`) | `tinyshakespeare.txt` |
+| **URL** | Any http(s) URL. HTML pages are reduced to their visible text | `https://www.gutenberg.org/cache/epub/1342/pg1342.txt` |
+| **Kafka topic** | Bootstrap servers and topic. Set "JSON field" if messages are JSON (dotted paths like `payload.text` work) | `kafka:9092`, topic `myllm-demo`, JSON field `text` |
+| **Database table** | A SQLAlchemy URL, then **Load tables**, a table and the columns to use. Each row becomes one line of text | `postgresql+psycopg2://myllm:myllm@postgres:5432/myllm`, table `shakespeare_lines` |
+
+**Start from** lets you continue training an existing model on new data instead of starting fresh.
+
+A model needs at least about 5,000 characters of text (`tiny`) or 10,000 (`small`).
+
+### Jobs and Models tabs
+
+- **Jobs**: all training jobs, with their status and validation loss. Job history is kept in memory and clears when the app restarts; trained models are kept.
+- **Models**: every trained model, with its source, size and loss. Each one has a button to chat with it and one to delete it.
+
+### Chat tab
+
+Pick a model and type. The model continues your text.
+
+![Chat tab](docs/chat.png)
+
+These models are trained from scratch on whatever you give them. They learn the style and vocabulary of that text, but they don't follow instructions or know facts the way ChatGPT does. A 0.9M-parameter model trained for a few minutes produces text that looks like its training data but rarely makes sense. Use the `small` preset, more steps and more data (ideally on a GPU) for better results.
+
+## Using it without Docker
+
+```bash
+pip install -r requirements.txt -r requirements-server.txt
+uvicorn server.app:app --reload        # back office on http://localhost:8000
+```
+
+Or use the command-line scripts directly:
+
+```bash
 python prepare_data.py                      # or: --input your_text.txt
 python train.py --preset tiny --max-steps 1500
 python generate.py --prompt "ROMEO:" --max-new-tokens 200
 ```
 
-Training saves its full state (optimizer, step, RNG) to `checkpoints/model.state.pt` at every eval. If a run is interrupted, rerun the same command with `--resume`; it continues exactly where it left off.
+`train.py` saves full training state at every eval. If a run is interrupted, rerun it with `--resume`; it continues exactly where it left off.
 
-```bash
-python train.py --preset tiny --max-steps 1500 --resume
-```
+## How it works
 
-The `tiny` preset (0.9M parameters) trains in about 5 minutes on a 4-core CPU and reaches a validation loss of about 3.05. It produces text that is clearly Shakespeare-shaped: speaker names, verse lines, mostly real words.
-
-The default `small` preset (about 11M parameters, 6 layers, 384-dim, 256-token context) gives much better text but needs a GPU. It picks up CUDA or Apple MPS automatically.
+| File | What it does |
+| --- | --- |
+| `myllm/tokenizer.py` | Byte-level BPE tokenizer: learns merges from raw bytes |
+| `myllm/model.py` | Decoder-only transformer: causal self-attention, MLP, pre-norm blocks, weight tying, KV-cached generation |
+| `myllm/trainer.py` | Training loop: AdamW, warmup plus cosine learning rate, gradient clipping, evals |
+| `myllm/pipeline.py` | Text to tokenizer to model directory (`tokenizer.json`, `model.pt`, `meta.json`) |
+| `myllm/sources.py` | Reads text from files, URLs, Kafka topics and database tables |
+| `server/` | FastAPI back end, training job queue and the web UI |
+| `scripts/seed_demo.py` | Loads the demo data into Kafka and Postgres |
 
 ## Tests
 
 ```bash
 python -m pytest tests
+KAFKA_BOOTSTRAP=localhost:29092 python -m pytest tests/test_sources.py   # also test against the Compose Kafka
 ```
-
-The tests check the tokenizer round-trip, causal masking (future tokens can't affect past outputs), that the model can overfit a tiny batch, and the output shape of generation.

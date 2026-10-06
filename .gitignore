@@ -5,3 +5,5 @@ venv/
 data/
 checkpoints/
 .pytest_cache/
+models/
+*.db
