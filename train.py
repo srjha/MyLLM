@@ -3,6 +3,7 @@
 Usage:
     python train.py                    # default ~10M-param model
     python train.py --preset tiny      # small model that trains quickly on a CPU
+    python train.py --resume           # continue an interrupted run
 """
 
 import argparse
@@ -40,6 +41,12 @@ def estimate_loss(model, splits, cfg, batch_size, device, iters):
     return out
 
 
+def save_atomic(obj, path):
+    """Write to a temp file then rename, so an interrupted save never leaves a corrupt checkpoint."""
+    torch.save(obj, path + ".tmp")
+    os.replace(path + ".tmp", path)
+
+
 def lr_at(step, max_steps, warmup, max_lr):
     """Linear warmup followed by cosine decay to 10% of max_lr."""
     if step < warmup:
@@ -60,6 +67,7 @@ def main():
     p.add_argument("--eval-interval", type=int, default=250)
     p.add_argument("--eval-iters", type=int, default=20)
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--resume", action="store_true", help="continue from the latest state saved next to --out")
     args = p.parse_args()
 
     torch.manual_seed(args.seed)
@@ -81,15 +89,33 @@ def main():
     )
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    # Full training state (optimizer, step, RNG) lives beside the best-model checkpoint.
+    state_path = os.path.splitext(args.out)[0] + ".state.pt"
     best_val = float("inf")
+    start_step = 0
+    if args.resume:
+        state = torch.load(state_path, map_location=device, weights_only=False)
+        if state["config"] != asdict(cfg):
+            raise SystemExit(f"{state_path} was saved with a different model config: {state['config']}")
+        model.load_state_dict(state["model"])
+        opt.load_state_dict(state["optimizer"])
+        torch.set_rng_state(state["rng"].cpu())
+        start_step, best_val = state["step"], state["best_val"]
+        print(f"resumed from {state_path} at step {start_step} (best val {best_val:.4f})")
+
     t0 = time.time()
-    for step in range(args.max_steps + 1):
-        if step % args.eval_interval == 0 or step == args.max_steps:
+    for step in range(start_step, args.max_steps + 1):
+        resumed_here = args.resume and step == start_step
+        if (step % args.eval_interval == 0 or step == args.max_steps) and not resumed_here:
             losses = estimate_loss(model, splits, cfg, args.batch_size, device, args.eval_iters)
             print(f"step {step}: train {losses['train']:.4f}, val {losses['val']:.4f} ({time.time() - t0:.0f}s)")
             if losses["val"] < best_val:
                 best_val = losses["val"]
-                torch.save({"model": model.state_dict(), "config": asdict(cfg)}, args.out)
+                save_atomic({"model": model.state_dict(), "config": asdict(cfg)}, args.out)
+            save_atomic({
+                "model": model.state_dict(), "optimizer": opt.state_dict(), "config": asdict(cfg),
+                "step": step, "best_val": best_val, "rng": torch.get_rng_state(),
+            }, state_path)
         if step == args.max_steps:
             break
 
