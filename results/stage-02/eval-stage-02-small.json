@@ -1,0 +1,69 @@
+{
+ "model": "stage-02-small",
+ "device": "mps",
+ "parameters": 10942464,
+ "config": {
+  "vocab_size": 512,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.1
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 3.9679,
+  "tinystories": 3.1974,
+  "shakespeare": 2.1598
+ },
+ "next_word_accuracy": 0.594,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 43.4,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThese hour and season, nor stout\nAs cell the gate o'er-regage for a presenting,\nAnd never will shear the world follow.\nThen, like, as a fair, they seem'd forth\nThinking one seeming: yet that is beating,\nWere a busilot, and to the flighting music of their eyes.\n"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceeded by your house.\nHark, tribunes,--\nAs he told me cut this something comes\nLook to be came in the dust,\nWhen I cell him, and, when he did\nI say, he shall were come to him.\n\nFirst Citizen:\nAn other shall be so.\n\nSecond Citizen:\nWe shall"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little book\nBy scatterful last to this people,\nTake our truthless captial. Therefore, for I\nIt shall be solemnity of my sorrows to\nAnd showing bosom. What must I? speak to-morrow?\n\nSecond Cledmiractor:\nAs if to do said, and by hon"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the sun sky heavy.\nO, what noise to call you all?\nOur children, you change your honour and my frowning is now!\nHere are the more our king, and at France\nWhich two suchcors becomes my weap.\nMy son, my lordship! Have your loving hand,\nIs passage your fa"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that he spurs\nIn that heaven lands they have graved in our own profanishment.\nO, if you were here in Trails?\n\nTHOMAS MOWBRAY:\nI have heard him, sir, my gracious lord,\nTo trust you, at Pomfret,\nI'll tell you office and gave in perpose."
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn\nThan as I cannot speak as till my face.\nO, take me what's my daughter's book,\nLed here I fount; crave it, and I would take the words\nTo enteratorship to my tongue.\n\nCLIFFORD:\nCobly, cousin, farewell.\n\nHENRY BOLINGBROKE:\n"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the Duke of York,\nIf, Norfolk, he remained me.\n\nQUEEN MARGARET:\nAlas, you would bear the crown,\n'Tis a skyllassaby that foot.\nTo fight, Joy and a queen!\n\nQUEEN ELIZABETH:\nIf he beaven, for once of all,\n"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is gone,\nAnd do not determine than a prepare of a\ncountryman in a crutches.\n\nMENENIUS:\nO, fie!\n\nCOMINIUS:\nDown with him!\n\nMENENIUS:\nMay he did but tear the citizens corrupt else.\n\nThird Citizen:\nCome, come, go,\nWe"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, I will not keep your highness' part,\nFor in that poor or your reconcile,\nWhen you shall be yours weapon.\nIf we will very gift instructions reverend\nBefore your greatest orators at trust\nThe first will be gone. The prince, my lord,\nIf it were I said, to you\n"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and his ears.\n\nServant:\nNay, sir, you shall.\n\nLUCIO:\nFrom this?\n\nDUKE VINCENTIO:\nWhat, holy sir,\nAnd you a happy matter to you.\n\nLUCIO:\nLUCIO:\nPray you, sir, indeed. What fatal?\n\nLUCIO:\nSir, the tunesd Angelo"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+device: mps, parameters: 10.94M
+step 0: train 6.3020, val 6.3088 (1s)
+step 250: train 3.3020, val 3.5340 (21s)
+step 500: train 2.6715, val 3.1021 (42s)
+step 750: train 2.3467, val 2.8911 (62s)
+step 1000: train 2.0963, val 2.8474 (83s)
+step 1250: train 1.8578, val 2.9694 (103s)
+step 1500: train 1.5848, val 3.0057 (123s)
+step 1750: train 1.3261, val 3.1464 (144s)
+step 2000: train 1.1014, val 3.2555 (164s)
+step 2250: train 0.9134, val 3.4028 (184s)
+step 2500: train 0.7509, val 3.4955 (205s)
+step 2750: train 0.6757, val 3.5742 (225s)
+step 3000: train 0.6027, val 3.5876 (245s)
+best val loss 2.8474, checkpoint saved to checkpoints/stage-02-small/model.pt
+caffeinate -i .venv/bin/python train.py --data-dir data/shakespeare --preset   22.54s user 4.60s system 10% cpu 4:06.73 total

@@ -1,5 +1,6 @@
 """Training loop shared by the train.py CLI and the web back office."""
 
+import contextlib
 import math
 import os
 
@@ -63,12 +64,19 @@ def make_optimizer(model, lr):
 
 
 def train_loop(model, opt, splits, *, max_steps, batch_size, lr, warmup, eval_interval, eval_iters, device,
-               start_step=0, skip_first_eval=False, on_eval=None, should_stop=None):
+               start_step=0, skip_first_eval=False, on_eval=None, should_stop=None, amp_dtype=None, on_step=None):
     """Train until max_steps. Calls on_eval(step, losses) at every eval.
 
     should_stop() is checked before each step; if it returns True the loop evaluates
     once more and returns early. Returns the last step reached.
+    amp_dtype (e.g. torch.bfloat16) runs the forward pass under autocast; weights and optimizer stay float32.
+    on_step(step, loss) is called after every optimizer step with the loss tensor (call .item() only if needed).
     """
+    def autocast():
+        if amp_dtype is None:
+            return contextlib.nullcontext()
+        return torch.autocast(device_type=str(device).split(":")[0], dtype=amp_dtype)
+
     model.train()
     for step in range(start_step, max_steps + 1):
         stopping = should_stop is not None and should_stop()
@@ -83,9 +91,12 @@ def train_loop(model, opt, splits, *, max_steps, batch_size, lr, warmup, eval_in
         for group in opt.param_groups:
             group["lr"] = lr_at(step, max_steps, warmup, lr)
         x, y = get_batch(splits["train"], model.cfg.block_size, batch_size, device)
-        _, loss = model(x, y)
+        with autocast():
+            _, loss = model(x, y)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
+        if on_step is not None:
+            on_step(step, loss)
     return max_steps
