@@ -154,6 +154,16 @@ Every 100 steps (and at the last step), `estimate_loss` averages the loss over 1
 
 The CLI `train.py` also saves full training state (optimizer, step, RNG state) beside the checkpoint at every eval, and `--resume` continues exactly where an interrupted run stopped.
 
+### The yardstick (`scripts/evaluate.py`)
+
+Training loss only compares runs that share a tokenizer and a dataset. To compare any two models, `scripts/make_eval_sets.py` freezes three held-out sets in `data/eval/` (about 5 MB of FineWeb-Edu from the CC-MAIN-2025-26 dump, about 5 MB of TinyStories validation, and the last 10% of Tiny Shakespeare), with SHA-256 sums in `SHA256SUMS.json`. `scripts/evaluate.py` refuses to run if a set has changed, and reports:
+
+- **Bits per byte** on each set: the summed loss of every predicted token, in bits, divided by the bytes those tokens cover. Windows of `block_size` tokens overlap by half, and each token is scored once, with up to a full window of context.
+- **Next-word accuracy**: 1,500 four-choice questions on the unseen end of Tiny Shakespeare, with a fixed seed, next to a word-pair baseline (the option that most often follows the previous word in the training text).
+- **Samples** from 10 fixed prompts with fixed seeds.
+
+Results go to `results/stage-NN/eval-<model>.json`, which is committed. The numbers are equal to four decimals between runs, and between the CPU and the Mac GPU.
+
 ### Model directory
 
 Each trained model is one directory (in the `models` Docker volume in Compose):

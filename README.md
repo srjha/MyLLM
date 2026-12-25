@@ -79,6 +79,13 @@ python train.py --preset tiny --max-steps 1500
 python generate.py --prompt "ROMEO:" --max-new-tokens 200
 ```
 
+To score models on the fixed evaluation sets (bits per byte, next-word accuracy against a word-pair baseline, and samples):
+
+```bash
+python scripts/make_eval_sets.py            # once: downloads about 10 MB into data/eval/
+python scripts/evaluate.py checkpoints/my-model
+```
+
 `train.py` saves full training state at every eval. If a run is interrupted, rerun it with `--resume`; it continues exactly where it left off.
 
 ## How it works
@@ -94,6 +101,7 @@ For the full design (tokenizer, model, training, data sources and back office), 
 | `myllm/sources.py` | Reads text from files, URLs, Kafka topics and database tables |
 | `server/` | FastAPI back end, training job queue and the web UI |
 | `scripts/seed_demo.py` | Loads the demo data into Kafka and Postgres |
+| `scripts/make_eval_sets.py`, `scripts/evaluate.py` | Freeze the evaluation sets, and score models on them |
 
 ## Tests
 

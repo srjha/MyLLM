@@ -1,0 +1,69 @@
+{
+ "model": "stage-01-tiny",
+ "device": "mps",
+ "parameters": 875264,
+ "config": {
+  "vocab_size": 512,
+  "block_size": 128,
+  "n_layer": 4,
+  "n_head": 4,
+  "n_embd": 128,
+  "dropout": 0.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 3.9636,
+  "tinystories": 3.3233,
+  "shakespeare": 2.3084
+ },
+ "next_word_accuracy": 0.488,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 18.8,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThen, wind, beeech his times to cell me; his muchy:\nTheir conder will not bacies are round of you.\n\nKING RICHARD III:\nO, alone, they less of much death,\nHARD I have in your greetsavef, and be about against hiss?\n\nDUKE OF YORK:\nH"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed by about a cutyal,\nThe trofe of the foil of senate; and cut this\nBy his to plaintuck to be cloze\nOur could fearing cellow in the fear-most,\nI saying guils, dismid to be they mat\nWe would have be peace; but the oribilage:\nHerefore it not, before him"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little:\nBel'd of present before to this people,\nGood to see thene Kndreward a felate,\nHarkinto to have fought too my smormorn\nAnd stirysd, which was the matery in tale,\nAnd by aftering of this answering wors,\nAt the blood to the son, the exty"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the lint\nTo heaven to be artid her badying his power,\nAnd they follow upon your great fors and ears.\n\nCLAUDIO:\nNo he hath believed by the mings,\nOr in their becomscause, and curty of that\nThat you country you say.\n\nLADY ANNE:\n\nGRE"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that he\nAnd what never to meange us.\n\nGLOUCESTER:\nNo, I'll hope in accresent, weeping.\n\nKING EDWARD IV:\nGood Wndam York, cak of Lancaster,\nWhose ere is father power heredal,\nAnd I see, assister'd to thee in thy own mode.\n\nKING R"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn'd,\nAnd some abodious tal chip of aboke,\nOne becoious bountys and danger.\n\nLUCIO:\nWhen!\n\nISABELLA:\nIn my lord,\nWhat raite to the tide us makeloid:\nCome, leave it not so; but letter it is\nTo madam; not, must be"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the Duke of Marciance?\n\nMENENIUS:\nHis speak, fair forthough, and retroadal.\n\nSREL:\nWithes!\n\nNurger art, by your own false,\nThe flatters, one scrace, and the Angelisa\nEldian, or fair flationage.\n\nFirst Cit"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is\nIn galls your abser than arret-med\nAnd thingsme in a frscen-mory! here cared\nAs I dieumber, and hard you to made.\n\nBHOMERSONUS:\nShall I wet almost, keep and cavich prove,\nIs not answer, and set them before to"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, Hark!\n\nGLOUCESTER:\n\nGREMIO:\nAnd thou wounds that mark; pros, I'll despent about\nInto the Aneep.\n\nCAMILLO:\nWill I thus.\n\nLEONTES:\nAy, heaven.\n\nELBONISTES:\nMy come o'er the own presence"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and my ears, I cease\nBe change you, rage, I will old did;\nO, for your vice.\n\nCORIOLANUS:\nEaccle.\n\nCLARENCE:\nI come to do war:\nYou have anon.\nWhat was to his move the affected come\nTo do to banist-day the king:\nInlash shall fitt"
+  }
+ ]
+}
