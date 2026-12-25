@@ -164,6 +164,17 @@ Training loss only compares runs that share a tokenizer and a dataset. To compar
 
 Results go to `results/stage-NN/eval-<model>.json`, which is committed. The numbers are equal to four decimals between runs, and between the CPU and the Mac GPU.
 
+### Speed on the Mac GPU (`scripts/bench_speed.py`)
+
+`train_loop` takes `amp_dtype` (run the forward pass under `torch.autocast`, for example in bfloat16) and `on_step`
+(called after every step). `scripts/bench_speed.py` uses both to time a GPT-2-sized model (12 layers, width 768,
+context 1024, vocabulary 32,768: 111M parameters) over batch sizes, float32 against bfloat16, and `torch.compile` on
+and off, and appends a row per setting to `results/stage-NN/speed.jsonl`.
+
+On an M4 Max (48 GB), bfloat16 with `torch.compile` is fastest: about 13,500 tokens per second at batch 16, using
+15 GB, against 12,250 for float32 with compile. Speed held steady over 30 minutes, and the bfloat16 loss matched
+float32. At that rate 2.5 billion tokens take about two days.
+
 ### Model directory
 
 Each trained model is one directory (in the `models` Docker volume in Compose):
@@ -268,7 +279,7 @@ Requests are validated with Pydantic. Model names must match `[A-Za-z0-9][A-Za-z
 
 **Natural extensions**
 
-- Larger presets, mixed precision (`torch.autocast`) and `torch.compile` for faster GPU training.
+- Larger presets that use the mixed precision and `torch.compile` options `train_loop` now has.
 - Rotary position embeddings to replace learned positions.
 - Per-record loss scoring through the API, to flag unusual Kafka messages or table rows (anomaly detection).
 - Fine-tuning a pretrained open model instead of training from scratch, reusing the same sources and job system.

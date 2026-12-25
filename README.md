@@ -102,6 +102,7 @@ For the full design (tokenizer, model, training, data sources and back office), 
 | `server/` | FastAPI back end, training job queue and the web UI |
 | `scripts/seed_demo.py` | Loads the demo data into Kafka and Postgres |
 | `scripts/make_eval_sets.py`, `scripts/evaluate.py` | Freeze the evaluation sets, and score models on them |
+| `scripts/bench_speed.py` | Time training at the GPT-2 size across batch sizes, precision and `torch.compile` |
 
 ## Tests
 
