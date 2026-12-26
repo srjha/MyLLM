@@ -103,6 +103,7 @@ For the full design (tokenizer, model, training, data sources and back office), 
 | `scripts/seed_demo.py` | Loads the demo data into Kafka and Postgres |
 | `scripts/make_eval_sets.py`, `scripts/evaluate.py` | Freeze the evaluation sets, and score models on them |
 | `scripts/bench_speed.py` | Time training at the GPT-2 size across batch sizes, precision and `torch.compile` |
+| `scripts/download_corpus.py` | Download the stage 3 corpus (FineWeb-Edu, TinyStories) at pinned revisions, resumable, checked against the Hub's SHA-256 |
 
 ## Tests
 

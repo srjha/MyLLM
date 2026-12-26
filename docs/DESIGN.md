@@ -63,14 +63,13 @@ A byte-level byte-pair-encoding (BPE) tokenizer, the same idea GPT-2 uses, writt
 
 Merges never cross these chunk boundaries, so tokens don't straddle a word and the space after it.
 
-**Training.** Identical chunks are counted once (`Counter`), which makes training on repetitive data much faster. Then, until the vocabulary reaches the requested size:
+**Training.** Identical chunks are counted once (`count_chunks`, a `Counter`, which also accepts a stream of documents). Then, until the vocabulary reaches the requested size, the most frequent adjacent pair, weighted by chunk frequency, gets a new id and is replaced everywhere. Pair counts are kept up to date incrementally rather than recounted after each merge: a heap holds the counts, and each pair remembers which chunks contain it, so a merge only touches those chunks. Ties go to the smaller pair. A test checks that this gives exactly the merges of the plain recount. On 1 GB of FineWeb-Edu, 32,496 merges take 72 seconds and 4.8 GB of memory.
 
-1. Count every adjacent token pair across all chunks, weighted by chunk frequency.
-2. Take the most frequent pair, give it a new id, and replace it everywhere.
+**Special tokens.** `SPECIAL_TOKENS` lists 16: `<|endoftext|>` between documents, then system, user, assistant, end of turn, tool call and tool result for later stages, and 9 reserved. They take the last ids of the vocabulary, so their ids don't depend on how many merges were found. `encode` never produces them from text; code inserts them where they belong.
 
 **Encoding** applies, within each chunk, the earliest-learned merge available, repeatedly, until no merge applies. **Decoding** concatenates each id's bytes and decodes UTF-8 with `errors="replace"`, so a sample cut mid-character can't crash.
 
-**Storage.** `tokenizer.json` holds only the ordered merge list `[[a, b, new_id], ...]`; the vocabulary is rebuilt from it on load.
+**Storage.** `tokenizer.json` holds the ordered merge list `[[a, b, new_id], ...]` and the special tokens `[[name, id], ...]`; the vocabulary is rebuilt from them on load. Files without special tokens still load.
 
 ## 4. Model
 
@@ -273,7 +272,6 @@ Requests are validated with Pydantic. Model names must match `[A-Za-z0-9][A-Za-z
 
 - Small models trained from scratch produce text in the style of their data but rarely make sense, and they have no general language knowledge.
 - Numbers are only tokens, so the model can't calculate.
-- Tokenizer training is pure Python and slows down on very large texts or vocabularies.
 - The whole dataset is read into memory before training; there is no streaming.
 - Training is single process and single device, one job at a time.
 
