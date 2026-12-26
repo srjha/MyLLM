@@ -1,0 +1,69 @@
+{
+ "model": "tinystories-small",
+ "device": "mps",
+ "parameters": 23328768,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.1
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 2.2854,
+  "tinystories": 0.5878,
+  "shakespeare": 3.5626
+ },
+ "next_word_accuracy": 0.496,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 47.7,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\n\"What are you doing?\" he asked. \"This is a fire truck.\"\nJill replied, \"It's burning!\" \nThe man stopped making fire and looked at Jill. He was very serious. \"Yes, it's a fire truck. It's going to have to stop the fire for a reason,\" he said.\nJill shook her head. She wanted to play but she knew she couldn't. She just nodded.\nBen and Jill played in the park for a long time. They had a lot of fun!<|endoftext|>Once upon a time,"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed the game, the three of them had to leave a mark on the board. But then the three of them laughed and nodded with delight.\nThe two of them spent the rest of the day playing with the board, and laughing and having fun. They laughed and even threw the board into the water.\nThe moral of the story is that it’s ok to be scared, even when things don’t go the way we don’t want to do. You’ll always be brave and do it.<|endoftext|>Once there was a little girl named Lucy. She"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little girl named Lily. She loved to play outside in the rain. One day, she found a pretty daisy in the grass. It was so pretty and pretty!\nLily said to the daisy, \"I want to pick that daisy. It's so pretty!\"\nThe daisy replied, \"No, it's too delicate. It's too long and the daisy is stuck to the string.\"\nLily felt sad and thought she would never pick the daisy. She thought of a way to make the daisy look shiny and beautiful again.\nLily went"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the tree, feeling excited and happy. She watched the stars dance in the sky and even the birds singing.\nThe cat soon learned that day that when something was hard, it can still make a beautiful garden.<|endoftext|>Once upon a time, there was a little girl called Amy. She had bright yellow hair and she liked to play outside. One day, it was cold outside and Amy was feeling very sad.\nAmy's mom saw that she was sad and asked her what was wrong. Amy said she was feeling miserable because she really wanted to play outside. Her mom said, \"Don't"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that it takes time to learn and appreciate what we have.<|endoftext|>Once upon a time, there was a little girl who loved to play outside. One day, she found a funny-looking bug and started to laugh. She thought it would be funny to joke with the bug, so she put it back in the ground. \nBut as soon as she did, she started to feel so tired that she forgot to take the bug off. She didn't understand why it was so mean to her, so she just shrugged her shoulders. \nThe next day, she went back to the"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to listen and listen. We will learn to take care of our bodies and their feelings. We will be good friends who love you and want to help them.<|endoftext|>Ben liked to play with his toy cars. He had many cars of different colors and sizes. He liked to build them fast and slow. He had a red car that he took everywhere he went.\nOne day, Ben's mom said, \"Ben, it's time to eat. You can play later.\" Ben said, \"OK, mom. But I am hungry. I want to keep playing with my cars.\" He put"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at her and started to cry.\n\"Why are you crying, little girl? I don't have any friends to play with!\" said the monster.\nHe looked around and saw a little girl. He asked her if she wanted to play.\nThe little girl said that she had a special surprise if she wanted to explore. She smiled and said yes.\nThe monster then went to play near the little girl's house. He showed her all kinds of animals, how to play tag, and how to chase bugs. The little girl was so happy.\nThe monster was so glad to"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn and learn. They like the sign and the words. They are happy.<|endoftext|>Anna and Ben were playing in the yard. They had a big ball and a small dog. They liked to kick the ball and catch it. They had fun and made a lot of noise.\nBut then they saw a big dog with a big nose. The dog was barking and eating the ball. Anna and Ben wanted to pet the dog, but the dog was scared of the dog. The dog barked and ran away.\nAnna and Ben were sad. They wanted to play with"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you can have a lot of fun with your friends!<|endoftext|>One day, a little girl wanted to make something special. She needed some tape and some tape. She got some tape and started to wrap it around the wall. It was so pretty and sparkly! \nBut then something bad happened. The tape did not look like a real thing! It was fake and it was made of plastic. The little girl got very sad. \nShe ran to get the tape. It was still fake and it wasn't real. She was very disappointed. To this day, the little girl learned"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and tried to open the door. She said, \"Maybe there are some toys or books and games and games. Maybe there are enough food for us to play.\"\nShe opened the door and started to cry. Ben heard her cry and came to help her. He said, \"Don't cry, Lily. I will help you. We will look for food and games. We will play with the toys and read them. We will still be friends.\"\nHe took out the toys and put them in a bag. He pretended to have a picnic in the park. He said, \""
+  }
+ ]
+}
