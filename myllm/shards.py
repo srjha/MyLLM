@@ -5,10 +5,13 @@ A shard directory (written by scripts/prepare_corpus.py, or by the back office) 
     tokenizer.json          the tokenizer the ids belong to
     val_000000.bin          validation tokens
     train_000000.bin, ...   training tokens, about 100M each
-Each document starts with the <|endoftext|> id, so a window that crosses documents shows the model where one ends.
+In the stage 3 corpus each document starts with the <|endoftext|> id, so a window that crosses documents shows the
+model where one ends. The back office keeps the separators its sources write, since its tokenizers have no special ids.
 """
+import glob
 import json
 import os
+import time
 
 import numpy as np
 
@@ -54,6 +57,27 @@ def load_splits(shard_dir):
         files = [os.path.join(shard_dir, s["file"]) for s in index["shards"] if s["split"] == split]
         splits[split] = TokenShards(files)
     return splits
+
+
+def write_splits(shard_dir, splits, tokenizer, info=None, shard_tokens=100_000_000):
+    """Write token arrays ({"train": ..., "val": ...}) as a shard directory, with the tokenizer and index.json.
+
+    The back office uses this, so a model trained from a Kafka topic reads its data the same way as stage 3's corpus."""
+    os.makedirs(shard_dir, exist_ok=True)
+    for old in glob.glob(os.path.join(shard_dir, "*.bin")):
+        os.remove(old)
+    shards = []
+    for split in ("val", "train"):
+        w = ShardWriter(shard_dir, split, shard_tokens)
+        w.write(splits[split])
+        shards += w.close()
+    tokenizer.save(os.path.join(shard_dir, "tokenizer.json"))
+    index = {"built": time.strftime("%Y-%m-%d %H:%M:%S"), **(info or {}),
+             "tokenizer": {"file": "tokenizer.json", "vocab_size": tokenizer.vocab_size},
+             "kept": {s: {"tokens": int(len(splits[s]))} for s in ("train", "val")}, "shards": shards}
+    with open(os.path.join(shard_dir, "index.json"), "w") as f:
+        json.dump(index, f, indent=2)
+    return index
 
 
 class ShardWriter:

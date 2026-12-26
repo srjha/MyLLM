@@ -1,6 +1,7 @@
 """Back-office API tests: file, URL and database sources end to end, plus chat. Kafka reading is covered by test_sources."""
 
 import importlib
+import os
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -46,6 +47,12 @@ def test_train_from_file_then_chat_and_continue(client):
     models = client.get("/api/models").json()
     assert [m["name"] for m in models] == ["m1"]
     assert models[0]["source"] == "file: plays.txt"
+    # The job's tokens are kept as shards, in the same format as the stage 3 corpus.
+    from myllm.shards import load_splits, read_index
+    data = os.path.join(os.environ["MODELS_DIR"], "m1", "data")
+    assert read_index(data)["source"] == "file: plays.txt"
+    splits = load_splits(data)
+    assert len(splits["train"]) > 9 * len(splits["val"]) - 10
 
     reply = client.post("/api/chat", json={"model": "m1", "message": "MENENIUS:", "max_new_tokens": 15})
     assert reply.status_code == 200 and isinstance(reply.json()["reply"], str)

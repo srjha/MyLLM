@@ -1,6 +1,7 @@
 """Train a model directory end to end from raw text, and load one back for generation.
 
-A model directory holds tokenizer.json, model.pt and meta.json.
+A model directory holds tokenizer.json, model.pt and meta.json, and data/: the token shards it was trained on,
+in the same format as scripts/prepare_corpus.py writes (see myllm/shards.py).
 """
 
 import json
@@ -13,6 +14,7 @@ import numpy as np
 import torch
 
 from .model import GPT, GPTConfig
+from .shards import load_splits, write_splits
 from .tokenizer import BPETokenizer
 from .trainer import PRESETS, make_optimizer, pick_device, save_atomic, train_loop
 
@@ -76,7 +78,9 @@ def train_on_text(text, out_dir, *, preset="tiny", max_steps=1500, vocab_size=51
             f"(roughly {min_tokens * 2:,} characters)"
         )
     split = int(len(ids) * 0.9)
-    splits = {"train": ids[:split], "val": ids[split:]}
+    write_splits(os.path.join(out_dir, "data"), {"train": ids[:split], "val": ids[split:]}, tok,
+                 info={"source": source, "characters": len(text)})
+    splits = load_splits(os.path.join(out_dir, "data"))
     log(f"{len(ids):,} tokens, {model.num_params() / 1e6:.2f}M parameters, device {device}")
 
     opt = make_optimizer(model, lr)

@@ -128,7 +128,7 @@ When the context window (`block_size`) is full, position embeddings would shift,
 1. **Tokenizer.** A new model trains a fresh BPE tokenizer on the text. Continuing from a base model reuses its tokenizer, so token ids keep their meaning.
 2. **Encode** the whole text to a `uint16` NumPy array.
 3. **Minimum size.** At least `20 × (block_size + 2)` tokens are required (2,600 for `tiny`, 5,160 for `small`); otherwise training fails with a clear message instead of overfitting a handful of sentences.
-4. **Split** into the first 90% for training and the last 10% for validation. Splitting by position, not randomly, keeps validation text unseen.
+4. **Split** into the first 90% for training and the last 10% for validation. Splitting by position, not randomly, keeps validation text unseen. Both splits are written as a shard directory, `data/` inside the model directory, in the same format as the stage 3 corpus (below), and training reads them through the same memory-mapped reader. The back office's tokenizers have no special tokens, so records keep the separators the sources write rather than `<|endoftext|>`.
 5. **Batches** are random windows: `x` is `block_size` tokens starting at a random offset and `y` is the same window shifted by one. Batch size is 32.
 
 ### Real data at scale (`scripts/prepare_corpus.py`, `myllm/shards.py`)
@@ -204,6 +204,7 @@ Each trained model is one directory (in the `models` Docker volume in Compose):
 | `tokenizer.json` | BPE merges |
 | `model.pt` | `{"model": state_dict, "config": GPTConfig as a dict}`, best validation loss |
 | `meta.json` | Created time, source description, base model, characters, tokens, parameters, config, steps, best validation loss, training seconds |
+| `data/` | The token shards it was trained on: `index.json`, `tokenizer.json`, `val_000000.bin`, `train_000000.bin` |
 
 Because the config travels with the weights, `load_model` can rebuild any model without knowing its preset.
 
