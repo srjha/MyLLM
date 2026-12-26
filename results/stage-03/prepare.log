@@ -1,0 +1,74 @@
+have /Users/shran/dev/code/python/MyLLM/data/raw/tinystories/TinyStories-train.txt
+have /Users/shran/dev/code/python/MyLLM/data/raw/fineweb-edu/000_00000.parquet
+have /Users/shran/dev/code/python/MyLLM/data/raw/fineweb-edu/001_00000.parquet
+have /Users/shran/dev/code/python/MyLLM/data/raw/fineweb-edu/002_00000.parquet
+have /Users/shran/dev/code/python/MyLLM/data/raw/fineweb-edu/003_00000.parquet
+have /Users/shran/dev/code/python/MyLLM/data/raw/fineweb-edu/004_00000.parquet
+yardstick: 7,059 documents, 1,723,335 distinct 13-word runs
+tokenizer sample: 416,304 documents, 1.96 GB (26 s)
+merge 1000/32496: count 145236, b'ired'
+merge 2000/32496: count 63925, b'aging'
+merge 3000/32496: count 37413, b'hest'
+merge 4000/32496: count 25696, b' nuclear'
+merge 5000/32496: count 19025, b' continuous'
+merge 6000/32496: count 14738, b'ocy'
+merge 7000/32496: count 11778, b'roat'
+merge 8000/32496: count 9715, b' cas'
+merge 9000/32496: count 8122, b' initiatives'
+merge 10000/32496: count 6905, b' spark'
+merge 11000/32496: count 5966, b' expend'
+merge 12000/32496: count 5216, b' Pas'
+merge 13000/32496: count 4639, b' appreciation'
+merge 14000/32496: count 4129, b'ensions'
+merge 15000/32496: count 3713, b' injust'
+merge 16000/32496: count 3349, b' tune'
+merge 17000/32496: count 3039, b'IX'
+merge 18000/32496: count 2769, b' hydrox'
+merge 19000/32496: count 2537, b'rof'
+merge 20000/32496: count 2335, b' juices'
+merge 21000/32496: count 2153, b'ectomy'
+merge 22000/32496: count 1987, b'haw'
+merge 23000/32496: count 1841, b' inverse'
+merge 24000/32496: count 1718, b' chemist'
+merge 25000/32496: count 1603, b'igated'
+merge 26000/32496: count 1495, b'Connect'
+merge 27000/32496: count 1403, b' Towns'
+merge 28000/32496: count 1316, b'vik'
+merge 29000/32496: count 1242, b' immensely'
+merge 30000/32496: count 1168, b'igators'
+merge 31000/32496: count 1102, b' Agent'
+merge 32000/32496: count 1045, b'sugar'
+tokenizer trained in 143 s, saved to /Users/shran/dev/code/python/MyLLM/tokenizers/fineweb-edu-32k.json
+fineweb-edu: 30,980 yardstick runs occur in the source, 841 of them in more than 10 documents (73 s)
+fineweb-edu: 200,000 documents, 11.4M tokens/s
+fineweb-edu: 400,000 documents, 14.7M tokens/s
+fineweb-edu: 600,000 documents, 16.2M tokens/s
+fineweb-edu: 800,000 documents, 17.2M tokens/s
+fineweb-edu: 1,000,000 documents, 17.9M tokens/s
+fineweb-edu: 1,200,000 documents, 18.4M tokens/s
+fineweb-edu: 1,400,000 documents, 18.7M tokens/s
+fineweb-edu: 1,600,000 documents, 18.9M tokens/s
+fineweb-edu: 1,800,000 documents, 19.2M tokens/s
+fineweb-edu: 2,000,000 documents, 19.3M tokens/s
+fineweb-edu: 2,200,000 documents, 19.4M tokens/s
+fineweb-edu: 2,400,000 documents, 19.5M tokens/s
+fineweb-edu: 2,600,000 documents, 19.6M tokens/s
+fineweb-edu: 2,800,000 documents, 19.6M tokens/s
+fineweb-edu: 3,000,000 documents, 19.7M tokens/s
+fineweb-edu: 3,200,000 documents, 19.7M tokens/s
+fineweb-edu: 3,400,000 documents, 19.7M tokens/s
+fineweb-edu: 3,600,000 documents, 19.8M tokens/s
+fineweb-edu: done in 187 s: 3,675M train tokens, 18.5M val tokens, removed 64,869 of 3,661,000
+tinystories: 330,230 yardstick runs occur in the source, 12,065 of them in more than 10 documents (16 s)
+tinystories: 200,000 documents, 5.5M tokens/s
+tinystories: 400,000 documents, 8.9M tokens/s
+tinystories: 600,000 documents, 11.1M tokens/s
+tinystories: 800,000 documents, 12.6M tokens/s
+tinystories: 1,000,000 documents, 13.7M tokens/s
+tinystories: 1,200,000 documents, 14.6M tokens/s
+tinystories: 1,400,000 documents, 15.1M tokens/s
+tinystories: 1,600,000 documents, 15.5M tokens/s
+tinystories: 1,800,000 documents, 15.7M tokens/s
+tinystories: 2,000,000 documents, 15.9M tokens/s
+tinystories: done in 25 s: 394M train tokens, 2.0M val tokens, removed 349,371 of 2,119,719
+data card: /Users/shran/dev/code/python/MyLLM/results/stage-03/data-card.md

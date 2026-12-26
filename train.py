@@ -1,9 +1,10 @@
-"""Train the GPT model on token ids produced by prepare_data.py.
+"""Train the GPT model on token ids produced by prepare_data.py, or on shards from scripts/prepare_corpus.py.
 
 Usage:
     python train.py                    # default ~10M-param model
     python train.py --preset tiny      # small model that trains quickly on a CPU
     python train.py --resume           # continue an interrupted run
+    python train.py --data-dir data/shards/tinystories   # a shard directory (it has an index.json)
 """
 
 import argparse
@@ -15,6 +16,7 @@ import numpy as np
 import torch
 
 from myllm import GPT, BPETokenizer, GPTConfig
+from myllm.shards import load_splits
 from myllm.trainer import PRESETS, make_optimizer, pick_device, save_atomic, train_loop
 
 
@@ -30,6 +32,7 @@ def main():
     p.add_argument("--eval-interval", type=int, default=250)
     p.add_argument("--eval-iters", type=int, default=20)
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--bf16", action="store_true", help="run the forward pass in bfloat16 (stage 2: faster, same loss)")
     p.add_argument("--resume", action="store_true", help="continue from the latest state saved next to --out")
     args = p.parse_args()
 
@@ -37,7 +40,10 @@ def main():
     device = pick_device()
 
     tok = BPETokenizer.load(os.path.join(args.data_dir, "tokenizer.json"))
-    splits = {s: np.fromfile(os.path.join(args.data_dir, f"{s}.bin"), dtype=np.uint16) for s in ("train", "val")}
+    if os.path.exists(os.path.join(args.data_dir, "index.json")):
+        splits = load_splits(args.data_dir)  # memory-mapped shards; nothing is read until a batch needs it
+    else:
+        splits = {s: np.fromfile(os.path.join(args.data_dir, f"{s}.bin"), dtype=np.uint16) for s in ("train", "val")}
 
     cfg = GPTConfig(vocab_size=tok.vocab_size, **PRESETS[args.preset])
     model = GPT(cfg).to(device)
@@ -76,6 +82,7 @@ def main():
         model, opt, splits, max_steps=args.max_steps, batch_size=args.batch_size, lr=args.lr,
         warmup=args.warmup, eval_interval=args.eval_interval, eval_iters=args.eval_iters, device=device,
         start_step=start_step, skip_first_eval=args.resume, on_eval=on_eval,
+        amp_dtype=torch.bfloat16 if args.bf16 else None,
     )
     print(f"best val loss {best_val:.4f}, checkpoint saved to {args.out}")
 

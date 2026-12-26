@@ -86,6 +86,14 @@ python scripts/make_eval_sets.py            # once: downloads about 10 MB into d
 python scripts/evaluate.py checkpoints/my-model
 ```
 
+To build the large corpus (FineWeb-Edu and TinyStories: download, clean, remove overlap with the evaluation sets, tokenize with the frozen 32,768-token vocabulary, and write memory-mapped shards to `data/shards/`), then train on it:
+
+```bash
+python scripts/prepare_corpus.py            # about 12 GB of downloads, then about 10 minutes
+python train.py --data-dir data/shards/tinystories --preset small --bf16
+python scripts/story_samples.py checkpoints/model.pt
+```
+
 `train.py` saves full training state at every eval. If a run is interrupted, rerun it with `--resume`; it continues exactly where it left off.
 
 ## How it works
@@ -103,6 +111,8 @@ For the full design (tokenizer, model, training, data sources and back office), 
 | `scripts/seed_demo.py` | Loads the demo data into Kafka and Postgres |
 | `scripts/make_eval_sets.py`, `scripts/evaluate.py` | Freeze the evaluation sets, and score models on them |
 | `scripts/bench_speed.py` | Time training at the GPT-2 size across batch sizes, precision and `torch.compile` |
+| `scripts/prepare_corpus.py`, `myllm/shards.py` | Clean, decontaminate, tokenize and shard the corpus; read shards through memory mapping |
+| `scripts/story_samples.py` | Stories from 10 fixed openings, for the TinyStories demo |
 | `scripts/download_corpus.py` | Download the stage 3 corpus (FineWeb-Edu, TinyStories) at pinned revisions, resumable, checked against the Hub's SHA-256 |
 
 ## Tests

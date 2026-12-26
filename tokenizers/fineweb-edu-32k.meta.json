@@ -1,0 +1,8 @@
+{
+  "trained_on": "2026-12-26",
+  "sample_documents": 416304,
+  "sample_bytes": 1962896566,
+  "sample_seconds": 26,
+  "train_seconds": 143,
+  "merges": 32496
+}

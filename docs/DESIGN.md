@@ -131,6 +131,27 @@ When the context window (`block_size`) is full, position embeddings would shift,
 4. **Split** into the first 90% for training and the last 10% for validation. Splitting by position, not randomly, keeps validation text unseen.
 5. **Batches** are random windows: `x` is `block_size` tokens starting at a random offset and `y` is the same window shifted by one. Batch size is 32.
 
+### Real data at scale (`scripts/prepare_corpus.py`, `myllm/shards.py`)
+
+The back office path above holds the whole text in memory, which is fine for megabytes. For billions of tokens, `scripts/prepare_corpus.py` builds the corpus once, in one command, and training reads it from disk.
+
+```mermaid
+flowchart LR
+    D[download_corpus.py<br/>pinned revisions, SHA-256] --> C[clean<br/>encoding, length, duplicates]
+    C --> X[decontaminate<br/>13-word runs vs the yardstick]
+    X --> T[frozen tokenizer<br/>32,768 ids]
+    T --> S[(uint16 shards<br/>val + train, ~100M tokens each)]
+    S --> M[TokenShards<br/>memory-mapped] --> G[trainer.get_batch]
+```
+
+- **Sources.** FineWeb-Edu `sample/10BT` (the first 5 parquet files, 3.66M documents, 17.4 GB of text) for the main corpus, and TinyStories for a quick demo.
+- **Cleaning.** Documents with broken encoding (a U+FFFD character, or 3+ mojibake sequences such as `â€`), under 50 words (20 for TinyStories), or an exact duplicate of a kept document are dropped.
+- **Decontamination.** A document that shares any run of 13 lower-cased words with a yardstick document is dropped, along with FineWeb-Edu documents from the yardstick's Common Crawl dump or with a yardstick id. Runs are compared as 64-bit hashes computed with numpy. A first pass counts how many documents contain each yardstick run; runs in more than 10 documents are common phrases ("once upon a time, there was a little girl named ..."), not leaked text, so the check ignores them. Without that pass, a fifth of TinyStories was dropped for stock phrases, which would also have biased the yardstick.
+- **Frozen tokenizer.** `tokenizers/fineweb-edu-32k.json`: 32,496 merges plus 16 special tokens, 32,768 ids, trained once in 143 seconds on a 1.96 GB cleaned sample of FineWeb-Edu training documents. It never changes, because every shard and every comparison depends on it. It averages 4.62 bytes per token on FineWeb-Edu and 3.98 on TinyStories.
+- **Shards.** Each kept document is written as `<|endoftext|>` followed by its tokens, as `uint16`. 0.5% of documents, chosen by a hash of their id, go to `val_000000.bin`; the rest fill `train_NNNNNN.bin` files of about 100M tokens. `index.json` records the tokenizer's hash, every shard and every filter count, and the data card (`results/stage-03/data-card.md`) is written from it.
+- **Reading.** `TokenShards` memory-maps the files and slices across them like one array, so `get_batch` and the training loop are unchanged and nothing is loaded until a batch needs it. A batch of 16 × 1,024 tokens takes 0.8 ms, against about 1.2 s for a training step at the GPT-2 size.
+- **Speed.** Worker processes clean and encode; the whole build (counting pass, cleaning, tokenizing, writing 7 GB of shards) takes about 3 minutes for FineWeb-Edu on 12 cores, plus the one-time tokenizer training.
+
 ### Optimizer and schedule (`trainer.py`)
 
 - **AdamW**, betas (0.9, 0.95), weight decay 0.1 on matrices only, not on biases or LayerNorm parameters.
@@ -272,7 +293,7 @@ Requests are validated with Pydantic. Model names must match `[A-Za-z0-9][A-Za-z
 
 - Small models trained from scratch produce text in the style of their data but rarely make sense, and they have no general language knowledge.
 - Numbers are only tokens, so the model can't calculate.
-- The whole dataset is read into memory before training; there is no streaming.
+- Training from the back office reads the whole text into memory; only `scripts/prepare_corpus.py` writes disk shards.
 - Training is single process and single device, one job at a time.
 
 **Natural extensions**
