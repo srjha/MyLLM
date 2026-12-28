@@ -94,6 +94,10 @@ python train.py --data-dir data/shards/tinystories --preset small --bf16
 python scripts/story_samples.py checkpoints/model.pt
 ```
 
+The model defaults to the GPT-2 layout. Newer choices can be switched on one at a time, or all together for the
+Llama layout: `--pos rope`, `--norm rmsnorm`, `--mlp swiglu`, `--no-bias`, `--kv-heads 2` (grouped-query
+attention). `scripts/arch_sweep.py` measures each of them on the same 200M tokens.
+
 `train.py` saves full training state at every eval. If a run is interrupted, rerun it with `--resume`; it continues exactly where it left off.
 
 ## How it works
@@ -103,7 +107,7 @@ For the full design (tokenizer, model, training, data sources and back office), 
 | File | What it does |
 | --- | --- |
 | `myllm/tokenizer.py` | Byte-level BPE tokenizer: learns merges from raw bytes |
-| `myllm/model.py` | Decoder-only transformer: causal self-attention, MLP, pre-norm blocks, weight tying, KV-cached generation |
+| `myllm/model.py` | Decoder-only transformer: causal self-attention, MLP, pre-norm blocks, weight tying, KV-cached generation; optional RoPE, RMSNorm, SwiGLU, no bias and grouped-query attention |
 | `myllm/trainer.py` | Training loop: AdamW, warmup plus cosine learning rate, gradient clipping, evals |
 | `myllm/pipeline.py` | Text to tokenizer to model directory (`tokenizer.json`, `model.pt`, `meta.json`) |
 | `myllm/sources.py` | Reads text from files, URLs, Kafka topics and database tables |
@@ -113,6 +117,7 @@ For the full design (tokenizer, model, training, data sources and back office), 
 | `scripts/bench_speed.py` | Time training at the GPT-2 size across batch sizes, precision and `torch.compile` |
 | `scripts/prepare_corpus.py`, `myllm/shards.py` | Clean, decontaminate, tokenize and shard the corpus; read shards through memory mapping |
 | `scripts/story_samples.py` | Stories from 10 fixed openings, for the TinyStories demo |
+| `scripts/arch_sweep.py` | Train the `small` shape once per architecture change on the same tokens, and compare bits per byte against the seed noise |
 | `scripts/download_corpus.py` | Download the stage 3 corpus (FineWeb-Edu, TinyStories) at pinned revisions, resumable, checked against the Hub's SHA-256 |
 
 ## Tests

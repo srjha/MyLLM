@@ -21,8 +21,9 @@ def pick_device():
     return "cpu"
 
 
-def get_batch(data, block_size, batch_size, device):
-    ix = torch.randint(len(data) - block_size - 1, (batch_size,))
+def get_batch(data, block_size, batch_size, device, generator=None):
+    """generator, if given, picks the windows, so the data order doesn't depend on what else used the global RNG."""
+    ix = torch.randint(len(data) - block_size - 1, (batch_size,), generator=generator)
     x = torch.stack([torch.from_numpy(data[i:i + block_size].astype(np.int64)) for i in ix])
     y = torch.stack([torch.from_numpy(data[i + 1:i + 1 + block_size].astype(np.int64)) for i in ix])
     return x.to(device), y.to(device)
@@ -64,13 +65,16 @@ def make_optimizer(model, lr):
 
 
 def train_loop(model, opt, splits, *, max_steps, batch_size, lr, warmup, eval_interval, eval_iters, device,
-               start_step=0, skip_first_eval=False, on_eval=None, should_stop=None, amp_dtype=None, on_step=None):
+               start_step=0, skip_first_eval=False, on_eval=None, should_stop=None, amp_dtype=None, on_step=None,
+               batch_rng=None):
     """Train until max_steps. Calls on_eval(step, losses) at every eval.
 
     should_stop() is checked before each step; if it returns True the loop evaluates
     once more and returns early. Returns the last step reached.
     amp_dtype (e.g. torch.bfloat16) runs the forward pass under autocast; weights and optimizer stay float32.
     on_step(step, loss) is called after every optimizer step with the loss tensor (call .item() only if needed).
+    batch_rng (a torch.Generator) picks the training batches. Models of different shapes use up different amounts
+    of the global RNG when they are built, so a separate generator is what gives them the same batches.
     """
     def autocast():
         if amp_dtype is None:
@@ -90,7 +94,7 @@ def train_loop(model, opt, splits, *, max_steps, batch_size, lr, warmup, eval_in
 
         for group in opt.param_groups:
             group["lr"] = lr_at(step, max_steps, warmup, lr)
-        x, y = get_batch(splits["train"], model.cfg.block_size, batch_size, device)
+        x, y = get_batch(splits["train"], model.cfg.block_size, batch_size, device, batch_rng)
         with autocast():
             _, loss = model(x, y)
         opt.zero_grad(set_to_none=True)

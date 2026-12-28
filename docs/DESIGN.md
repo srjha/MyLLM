@@ -103,6 +103,26 @@ Each block is **pre-norm**: `x = x + attn(ln1(x))`, then `x = x + mlp(ln2(x))`. 
 - **Causal self-attention.** One linear layer produces queries, keys and values, which are split into `n_head` heads. Attention uses PyTorch's fused `scaled_dot_product_attention` with `is_causal=True`, so each position sees only itself and earlier positions, and PyTorch picks the fastest kernel available (Flash or memory-efficient attention). An output projection and dropout follow.
 - **MLP.** `Linear(n_embd, 4·n_embd)`, GELU, `Linear(4·n_embd, n_embd)`, dropout.
 
+### Architecture options (stage 4)
+
+Each change later models made to GPT-2 is one `GPTConfig` field. The defaults are the GPT-2 layout, so a checkpoint
+saved before stage 4 (whose config has none of these fields) builds the same model and loads unchanged. All four of
+the first changes together are the Llama layout.
+
+| Field | GPT-2 (default) | Alternative | What changes |
+| --- | --- | --- | --- |
+| `pos` | `"learned"` | `"rope"` | Rotary position embeddings: queries and keys are rotated by an angle that grows with position, so their dot product depends only on the distance between them. No position table; `rope_cos`/`rope_sin` are buffers rebuilt from the config, not saved. Uses Hugging Face Llama's rotate-half layout and `rope_theta` 10,000. |
+| `norm` | `"layernorm"` | `"rmsnorm"` | `RMSNorm`: divide by the root mean square, no mean subtraction, no bias, eps 1e-6. |
+| `mlp` | `"gelu"` | `"swiglu"` | `down(silu(gate(x)) * up(x))` with hidden width `swiglu_hidden(n_embd)` (1,024 for width 384), which gives its three matrices the parameters of GELU's two. |
+| `bias` | `True` | `False` | No bias in any linear or LayerNorm layer. |
+| `n_kv_head` | `None` | e.g. 2 | Grouped-query attention: each key/value head serves `n_head / n_kv_head` query heads (`repeat_interleave`, the same order as HF `repeat_kv`), and the KV cache keeps only `n_kv_head` heads. |
+
+`tests/test_architecture.py` checks each one: causality, KV cache against a full forward pass, learning, bf16, that
+RoPE scores depend only on distance, and that attention matches a version written from Hugging Face's Llama
+formulas, so a later export only has to split the fused qkv weight into `q_proj`, `k_proj` and `v_proj`.
+`train.py` exposes them as `--pos`, `--norm`, `--mlp`, `--no-bias` and `--kv-heads`; `scripts/arch_sweep.py` runs
+the stage 4 comparison (see section 5).
+
 ### Other choices
 
 - **Weight tying.** The output head shares its weights with the token embedding. This saves `vocab_size × n_embd` parameters and usually helps small models.
@@ -119,7 +139,7 @@ Each block is **pre-norm**: `x = x + attn(ln1(x))`, then `x = x + mlp(ln2(x))`. 
 
 Without a cache, every new token would rerun the model over the whole context. Instead, each attention layer returns its keys and values, and `forward(..., kv_cache=list)` keeps them in a per-layer list. After the prompt has been processed once, each step feeds only the newest token, which turns generation from quadratic into roughly linear work.
 
-When the context window (`block_size`) is full, position embeddings would shift, so the cache is dropped and rebuilt on the last `block_size` tokens. When several new tokens are processed against an existing cache, an explicit lower-triangular mask offset by the cache length replaces `is_causal`.
+When the context window (`block_size`) is full, positions would shift (learned embeddings and RoPE rotations alike), so the cache is dropped and rebuilt on the last `block_size` tokens. When several new tokens are processed against an existing cache, an explicit lower-triangular mask offset by the cache length replaces `is_causal`.
 
 ## 5. Training
 
@@ -165,6 +185,18 @@ flowchart LR
   Continued training uses gentler updates so it adapts to the new data without wiping out what the model already learned.
 - **Gradient clipping** at a global norm of 1.0.
 - **Steps**: 1,500 by default in the UI (10 to 200,000 allowed).
+
+### Comparing architectures (`scripts/arch_sweep.py`)
+
+Stage 4 trains the `small` shape once per change on 200M FineWeb-Edu tokens (24,414 steps of 32 × 256, warmup 500,
+bf16, no dropout) and scores the weights after the last step with the yardstick. Training batches come from a
+separate `torch.Generator` (`train_loop(batch_rng=...)`, saved in the resume state), so every architecture with the
+same seed sees exactly the same batches even though building them uses the global RNG differently. The baseline runs
+with seeds 1, 2 and 3; a change counts as better or worse if it moves FineWeb-Edu bits per byte by more than twice
+their spread, compared with the baseline of its own seed. Better changes are kept, and so are no-bias, RMSNorm and
+grouped-query attention when they are no worse (`--rule simpler`, the default; `--rule strict` keeps only better
+ones). The script skips runs already scored, resumes interrupted ones, carries on past a failed run, and writes
+`results/stage-04/table.md` and `summary.json`.
 
 ### Evaluation and checkpoints
 

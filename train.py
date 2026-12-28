@@ -5,6 +5,7 @@ Usage:
     python train.py --preset tiny      # small model that trains quickly on a CPU
     python train.py --resume           # continue an interrupted run
     python train.py --data-dir data/shards/tinystories   # a shard directory (it has an index.json)
+    python train.py --pos rope --norm rmsnorm --mlp swiglu --no-bias   # stage 4: the Llama layout
 """
 
 import argparse
@@ -34,6 +35,13 @@ def main():
     p.add_argument("--seed", type=int, default=1337)
     p.add_argument("--bf16", action="store_true", help="run the forward pass in bfloat16 (stage 2: faster, same loss)")
     p.add_argument("--resume", action="store_true", help="continue from the latest state saved next to --out")
+    a = p.add_argument_group("architecture (stage 4; the defaults are GPT-2's)")
+    a.add_argument("--pos", choices=["learned", "rope"], default="learned")
+    a.add_argument("--norm", choices=["layernorm", "rmsnorm"], default="layernorm")
+    a.add_argument("--mlp", choices=["gelu", "swiglu"], default="gelu")
+    a.add_argument("--no-bias", action="store_true", help="no bias in linear and norm layers")
+    a.add_argument("--kv-heads", type=int, default=None, help="grouped-query attention with this many key/value heads")
+    a.add_argument("--dropout", type=float, default=None, help="override the preset's dropout")
     args = p.parse_args()
 
     torch.manual_seed(args.seed)
@@ -45,9 +53,14 @@ def main():
     else:
         splits = {s: np.fromfile(os.path.join(args.data_dir, f"{s}.bin"), dtype=np.uint16) for s in ("train", "val")}
 
-    cfg = GPTConfig(vocab_size=tok.vocab_size, **PRESETS[args.preset])
+    shape = dict(PRESETS[args.preset])
+    if args.dropout is not None:
+        shape["dropout"] = args.dropout
+    cfg = GPTConfig(vocab_size=tok.vocab_size, pos=args.pos, norm=args.norm, mlp=args.mlp, bias=not args.no_bias,
+                    n_kv_head=args.kv_heads, **shape)
     model = GPT(cfg).to(device)
     opt = make_optimizer(model, args.lr)
+    batch_rng = torch.Generator().manual_seed(args.seed)  # same batches for every architecture with this seed
     print(f"device: {device}, parameters: {model.num_params() / 1e6:.2f}M")
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
@@ -57,11 +70,13 @@ def main():
     start_step = 0
     if args.resume:
         state = torch.load(state_path, map_location=device, weights_only=False)
-        if state["config"] != asdict(cfg):
+        if GPTConfig(**state["config"]) != cfg:  # older states lack the stage 4 fields, which then take defaults
             raise SystemExit(f"{state_path} was saved with a different model config: {state['config']}")
         model.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])
         torch.set_rng_state(state["rng"].cpu())
+        if "batch_rng" in state:
+            batch_rng.set_state(state["batch_rng"].cpu())
         start_step, best_val = state["step"], state["best_val"]
         print(f"resumed from {state_path} at step {start_step} (best val {best_val:.4f})")
 
@@ -75,14 +90,14 @@ def main():
             save_atomic({"model": model.state_dict(), "config": asdict(cfg)}, args.out)
         save_atomic({
             "model": model.state_dict(), "optimizer": opt.state_dict(), "config": asdict(cfg),
-            "step": step, "best_val": best_val, "rng": torch.get_rng_state(),
+            "step": step, "best_val": best_val, "rng": torch.get_rng_state(), "batch_rng": batch_rng.get_state(),
         }, state_path)
 
     train_loop(
         model, opt, splits, max_steps=args.max_steps, batch_size=args.batch_size, lr=args.lr,
         warmup=args.warmup, eval_interval=args.eval_interval, eval_iters=args.eval_iters, device=device,
         start_step=start_step, skip_first_eval=args.resume, on_eval=on_eval,
-        amp_dtype=torch.bfloat16 if args.bf16 else None,
+        amp_dtype=torch.bfloat16 if args.bf16 else None, batch_rng=batch_rng,
     )
     print(f"best val loss {best_val:.4f}, checkpoint saved to {args.out}")
 
