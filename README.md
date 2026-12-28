@@ -104,6 +104,9 @@ attention). `scripts/arch_sweep.py` measures each of them on the same 200M token
 
 For the full design (tokenizer, model, training, data sources and back office), see [docs/DESIGN.md](docs/DESIGN.md).
 
+The same model written again in C, Rust and JavaScript without any machine learning library, and how the four compare
+on correctness, speed, memory and code, is in [docs/compare](docs/compare/README.md).
+
 | File | What it does |
 | --- | --- |
 | `myllm/tokenizer.py` | Byte-level BPE tokenizer: learns merges from raw bytes |
