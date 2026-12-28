@@ -1,0 +1,75 @@
+{
+ "model": "llama",
+ "device": "mps",
+ "parameters": 23204736,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1682,
+  "tinystories": 1.2443,
+  "shakespeare": 2.2481
+ },
+ "next_word_accuracy": 0.606,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 44.6,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVII. G. VII. CHAPTER:\nThe following is a list of the following references to VII. G. VII. CHAPTER:\n1. A. VII. CHAPTER:\nThe name of \"Ty\" is derived from its Greek meaning 'a' which means 'a'. The name \"Ty\" which means 'a' which means 'a' which means 'a' which means 'a', but 'a'. The name it means 'a', which means 'a', 'a' which means 'a'. The"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present, we must not be blinded by the news, to be seen and understood by the rest of us. We must be blindened by the public interest. To the contrary, we must be alert, and to be afraid. We must not be blinded by the news. In this case, we must not be blinded by the public interest. To our contrary, we must not be blindened by the news. To the contrary, we must not be blinden by the light of the news without the media. We must not be blinden by the news. To the"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little bit of hope.\nThe first time I spent a few minutes in a room for the last, about a half-hour, I had to take it home. This morning I was able to see a little bit of what it was. I had all the time to take it home. After a little more than one minute I had to take it home. At night I had the ability to see what I had done and see what I had to do and what I had done on my morning. All the time I did. I felt the need to go to a room in the room in the"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head, the horse had already been sitting. He was in the back of the knee and a bit of the muscle was going to move and the pet's neck. He was also going to go to the chair and he was going to go to the chair. If the cat was standing for six months, he was in the back of the knee, who was going to the chair, but if his legs were sitting, he was going to the chair. That was the first time he lived in this space. It was the last time his cat did not see the other cat on the head, and"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the past and the present, while the past and the present, is that a new generation will be born.\nThe present is not the present but the present, but the future. The present is not the present and the present are not true. It is the present, the present, the present, the future, the present, and the future. It is the present and the future.\nHow do you know the present is the present?\nThe present is the present and the present, the present.\nThe future, the present is the present.\nThe present is the present and"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the impact of their physical environment on physical development, their physical health and physical development, and their physical development.\nThis lesson is accompanied by a creative lesson, which will teach a variety of critical thinking skills to students in the 21st and 20th centuries. The lesson is then introduced at the end of each lesson, and will take 2 lessons. The lesson will introduce an element of the lesson to students on one of the lesson, and the lesson will explain the lessons and the lesson will tell the students they are using the lesson safely.\nThis lesson in lesson will give the students a sense"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level, where the top of the lake is about 38 inches deep. The water runs through the upper water and the upper water is then moved towards the end of the lake.\nThe water temperature is about 150 degrees F, which means that the pH of the water is between 5 and 10, so it’s not too hot for the water to pass through. When this was first added to the lake, the pH of the water was 8 to 14. This is a natural way to prevent the water from getting trapped, not to let it get in.\nThere are three types of"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. The best way to learn a new language is to choose a new language. The first step is to get a new language. This is the most important step where you will learn the new language from a different point of view. This is the first step to get new language. Learn a new language using a new language or a new language. This is the first step: to become a new language.\nOnce you have already learned a new language, get a new language that is already a new language. This will be done in the future. You may also want to"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, government officials, and the local community of the United States, the American Nationalist Association, the American Historical Society, the American Nationalist Association, the American Catholic Association, or the American Association of Teachers of Christian Education:\nThe American Religious and History Association of the United States, the American Historical Association, the American Indian Society, the American Church, and the American Christian Association, all made more than 100,000 copies of those journals, and more than 100,000 copies of these books are now available at the American Indian Museum of History. All of these books are from 18th, the first"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given the name of the Frenchman, named “The Dress of the Year”. He and I have been working on the day of the Frenchman’s death.\nThe best way to escape this is to get to know the letter “No!” The letter “No” means that a ship has been sent to die. The letter “No” means that the ship has been given the name of the ship, so the name still has been given. But the letters of the month are written, but they do not give to men of the year. Therefore, of course, the letter"
+  }
+ ]
+}

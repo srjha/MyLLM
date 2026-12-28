@@ -9,7 +9,7 @@ spread (max - min), compared with the baseline of the same seed. --rule strict k
 rule); --rule simpler also keeps no-bias, RMSNorm and GQA when they are no worse, since they remove or shrink something.
 
     python scripts/arch_sweep.py run baseline-s1 baseline-s2 baseline-s3 rope rmsnorm swiglu no-bias gqa
-    python scripts/arch_sweep.py run winners llama llama-s2   # after the single changes; skips runs already done
+    python scripts/arch_sweep.py run winners llama llama-s2 winners-no-gqa   # after the single changes
     python scripts/arch_sweep.py table                 # writes results/stage-04/table.md and summary.json
 
 Each run trains with train.py into checkpoints/stage-04/<name>/, then scores it with scripts/evaluate.py, whose
@@ -48,6 +48,9 @@ RUNS = {f"baseline-s{s}": (s, []) for s in (1, 2, 3)}
 RUNS.update({name: (1, flags) for name, flags in CHANGES.items()})
 RUNS["llama"] = (1, LLAMA)
 RUNS["llama-s2"] = (2, LLAMA)
+# Added after the winners run (rope, rmsnorm, no-bias, gqa) kept less of RoPE's gain than RoPE alone: the same
+# without grouped-query attention, to see whether the fewer key/value heads are what cost it.
+RUNS["winners-no-gqa"] = (1, CHANGES["rope"] + CHANGES["rmsnorm"] + CHANGES["no-bias"])
 
 
 # Which single changes are kept. "strict" is the plan's rule: kept only if it beats the noise. "simpler" also keeps

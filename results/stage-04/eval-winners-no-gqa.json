@@ -1,0 +1,75 @@
+{
+ "model": "winners-no-gqa",
+ "device": "mps",
+ "parameters": 23204736,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "gelu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1669,
+  "tinystories": 1.2411,
+  "shakespeare": 2.218
+ },
+ "next_word_accuracy": 0.6,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 44.5,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe U.S. is not a single country and has no political or financial affairs. As of the 2012-13-11, the U.S. is a private country.\nThe U.S. is one of the world’s five nations. The most common of these is the United States. The United States, the United States, and California, are among the poorest countries in the world.\nThe United States is the last country in the world to be the world’s most independent country. The United States is one of the largest nations in the world, with one-"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present, we must not accept it. We must admit that it is not possible to admit that we have been born in the past, but we must assume that we are being born again, because we are fully able to present ourselves within the present. If we do not know we may not have the case, we may be able to admit that we are born in the present, because we believe that we are born in the present. That is the future, because we are born again, because we are only being born in the present. So we cannot prove that we have yet to find"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty and only a little difficulty. If the person had to do something, then the person had to do what would happen.\nThe first way to think was to use this sort of technique of doing something to try. Just as in the previous, we began to look at the other things going on in the first place. In order to solve a problem, we need to do the same thing. Then we first looked at the idea of what to do and what to do.\nAt the end of the course, we needed a little more time to do this and it was really possible to create"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head as he got down the wheel, and the cat was not able to remember even the details of the dog.\nIt was during this time that the cat was trying to escape from a dangerous situation. The cat could look for a stony cat, and they could get a bad job.\n“When the cat was around he was well, and the cat was still in the car, his friend said, ‘I was in this car, and I were happy to bring it.’ He was able to stay at the cat, and then did not even look for the cat.\n“The"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the genetic material from all kinds of different cultures that evolved into separate groups of genetic animals, from which different genes are present. After all, the genetic material is not found in all species, and the genetic material is there to the test of biological history.\nLithuanian geneticists are a group of living organisms that have lived around a great number of million species, and evolved into a few species of living organisms that have undergone numerous changes over the last thousand years, with new and new genes being able to develop in different species. By the way, new geneticists"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to use the technique of designing a projector using a variety of tools and applications. This is a great way to create an interface with the projector. You will also learn to create a projector using a simple, affordable and effective interface and a real-world approach to build a projector using a specific interface.\n- Using the software and software development tools and software in the classroom\n- Using the software and software in the classroom\n- 3D printing tools\n- 3D printing tools\n- 3D printing tools\n- 3D printing tools\n- 3D printing tools\n-"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level, where no water is left, and the lake is being re-prepared.\nDuperage is a natural feature of the northern part of the lake. Some species of freshwater whales, such as the Great Creeper (Creeper and Dueper) and the Great Nemoos (Creeper and Dueper), all of the lakes that have been brought to the lake are the lake's main lake.\nWhile some of the lakes, lakes and the lakes of the Bali, are protected by the U.S. Fish and Wildlife"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. The best way to learn a new language is to choose a new language. The first one is to practice and learn a new language. Once you start the new language, you will be able to learn and learn a new language. Once you begin to learn a new language, you will be able to learn quickly and practice through a new language. After you begin to learn a new language, you will gain some knowledge, skills that will allow you to get to understand a new language. You will be able to learn a new language, learn a new language, learn a"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will have a lot of money. They are often called the “pigment” of the English language and, when you make money, you will have a small amount of money. You will have to buy something out of the money and get your credit card and money with your money. You are often called the “pigment” of money and then pay your money with your credit card.\nIt might be a good thing to keep your money in check-ups. It can be a good idea to help you manage your money if you see that you do not have money at all"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and opened the room for his five children. He was also asked to write an article that was posted and I was asked to show my friend that she had not been raised for a while until he was able to read the book before the beginning of the war, which was the first great book of that time. This book was put to use in the 1950s, before the war was finished.\nThe American soldier who died, as a member of the American Association of Rhetoricists, was killed in the war by the U.S. Army on June 23, 1969, and was killed in"
+  }
+ ]
+}

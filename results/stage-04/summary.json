@@ -1,0 +1,130 @@
+{
+ "tokens": 200000000,
+ "steps": 24414,
+ "rule": "simpler",
+ "baseline": {
+  "1": 1.1812,
+  "2": 1.1824,
+  "3": 1.1845
+ },
+ "runs": {
+  "rope": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1645,
+    "tinystories": 1.244,
+    "shakespeare": 2.2192
+   },
+   "parameters": 23230464,
+   "next_word_accuracy": 0.5927,
+   "change": -0.0167,
+   "verdict": "better",
+   "kept": true
+  },
+  "rmsnorm": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1822,
+    "tinystories": 1.2612,
+    "shakespeare": 2.2003
+   },
+   "parameters": 23323776,
+   "next_word_accuracy": 0.5867,
+   "change": 0.001,
+   "verdict": "same",
+   "kept": true
+  },
+  "swiglu": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1846,
+    "tinystories": 1.2643,
+    "shakespeare": 2.2656
+   },
+   "parameters": 23331840,
+   "next_word_accuracy": 0.5947,
+   "change": 0.0034,
+   "verdict": "same",
+   "kept": false
+  },
+  "no-bias": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1846,
+    "tinystories": 1.2597,
+    "shakespeare": 2.2294
+   },
+   "parameters": 23303040,
+   "next_word_accuracy": 0.5987,
+   "change": 0.0034,
+   "verdict": "same",
+   "kept": true
+  },
+  "gqa": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1864,
+    "tinystories": 1.2709,
+    "shakespeare": 2.2874
+   },
+   "parameters": 22146048,
+   "next_word_accuracy": 0.5853,
+   "change": 0.0052,
+   "verdict": "same",
+   "kept": true
+  },
+  "llama": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1682,
+    "tinystories": 1.2443,
+    "shakespeare": 2.2481
+   },
+   "parameters": 23204736,
+   "next_word_accuracy": 0.606,
+   "change": -0.013
+  },
+  "llama-s2": {
+   "seed": 2,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1683,
+    "tinystories": 1.2521,
+    "shakespeare": 2.2539
+   },
+   "parameters": 23204736,
+   "next_word_accuracy": 0.598,
+   "change": -0.0141
+  },
+  "winners-no-gqa": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1669,
+    "tinystories": 1.2411,
+    "shakespeare": 2.218
+   },
+   "parameters": 23204736,
+   "next_word_accuracy": 0.6,
+   "change": -0.0143
+  },
+  "winners": {
+   "seed": 1,
+   "bits_per_byte": {
+    "fineweb-edu": 1.1743,
+    "tinystories": 1.2552,
+    "shakespeare": 2.239
+   },
+   "parameters": 22025088,
+   "next_word_accuracy": 0.6053,
+   "change": -0.0069
+  }
+ },
+ "spread": 0.0033,
+ "threshold": 0.0066,
+ "all_changes_scored": true,
+ "winners": [
+  "rope",
+  "rmsnorm",
+  "no-bias",
+  "gqa"
+ ]
+}

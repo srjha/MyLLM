@@ -1,0 +1,75 @@
+{
+ "model": "no-bias",
+ "device": "mps",
+ "parameters": 23303040,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "layernorm",
+  "mlp": "gelu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1846,
+  "tinystories": 1.2597,
+  "shakespeare": 2.2294
+ },
+ "next_word_accuracy": 0.5987,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 51.4,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe U.S. is not a single country and has a history of over 25 years of its history. It has also been an international heritage. It is a country that has experienced a long history of national independence including both the United Nations and the United Nations. The U.S. is home to the former world-wide World Heritage Center of the United Nations.\nThis world-wide cultural center has been a major attraction for all the world-class countries. It has been a very significant environmental center for many countries and has since its share of its heritage.\nThe U.S."
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present, we must define what is important and what is important to us.\nThe process is simple; it is vital to learn about what is important and what is important and what is important.\nThe process of a job is to be prepared for a job, and it is essential to have a good experience in a job.\nThe job must be complete and the job must be complete.\nThe job must be complete and in a certain time period, or a job is made.\nThe job only requires a good job.\nThe job must be complete and all the job must"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better chance that the men would be able to survive. It was quite a bit more important to understand about the history of this man, and that he gave to them what may well have been of the opinion of one man as well as the general, and the idea of what the other man had thought about the subject in the face of the same question is more important than the fact that he had a great job in the hands of the man. There is, however, a little more to the fact of it than the fact that it is the fact that the whole world would never be able to do"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the same day, then, for the short time, the cat was suddenly lost, even in a new morning. The owner of the cat was the pet's second-person, while the cat was the first cat to bite, and the cat was unable to bite.\nIt was also said that cat owners had to take their cat into the cat's first cycle. This is the case with another cat that is not the only cat in this process, where it has to adapt to its surroundings.\nWith the cat's second cycle, the cat is most likely to be very busy, but the cat"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the genetic code of evolution are not only the result of evolution, but also the result of an evolution over time. However, at that point, this may be not so.\nThe development and evolution of the genetic code of evolution are often the result of evolution through the evolution of genetic code. As the name implies, the evolution of the genetic code of evolution is not a result of evolution. That is, it is not a result of evolution, but a result of the discovery of many new genes.\nThe genetic code of evolution is not an independent factor. There are"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to use the technique of designing a projector using a variety of tools and applications. This unit will help them gain more control over time and to develop a simple, effective design. This unit will include:\n- Have students understand something about their own design, design, and build a projector using a specific projector. The unit will also help them learn the basic design in the projector, design, and build a projector using different components.\n- Check the students’ design patterns to understand the project. If they are unable to understand what work in the projector they will be able"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level, where no water can readily reach the lake, and the lake will be able to reach the lake. “Drainage also means that, at the lake level, it is possible to reach the lake levels directly across the lake,” she said.\n“In a way, the lake is a very powerful lake in the form of a freshwater tank, where water will reach the lake level and reach the lake level.”\nDrainage is a major source of water. It is the first water source in the world to have a freshwater tank. The water can only be transported back"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. The best way to learn a new language is to choose a new language. The first and second language is to learn a new language. Once you start the new language, you will be able to use and expand your knowledge. This is a great way to get new language into your computer.\n- Use the language that you learn in your computer. You can now get to become a new language quickly. You can also learn how to use it all in your computer. You can also learn how to create an existing language. You can learn how to use a language."
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the people of the Kandoo, made the kandoo and the Kandoo, were the people of Kandoo, who fought for the Kandoo. They were the people of Kandoo, and the Kandoo, who gave them a great fight for Kandoo and the Kandoo, and the Kandoo, and the Kandoo, who fought for this victory of the Kandoo and Kandoo, and who fought for the Kandoo in Kandoo and Kandoo. To this day, Kandoo and"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and took care of the sick in the hospital, and had his own children, and the children came and went and came to the hospital in the late 16th century. He was now a doctor and hospital. He had no doctor, so the hospital was closed. The hospital was not at all that a single health care facility in San Francisco, where there were no hospitals.\nIn the early 20th century, the hospitals, as well as the hospital were at present high schools, were established, and in the same period it became the centre of the community. In the 15th century, the hospital"
+  }
+ ]
+}

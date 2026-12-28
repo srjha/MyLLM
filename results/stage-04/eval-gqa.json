@@ -1,0 +1,75 @@
+{
+ "model": "gqa",
+ "device": "mps",
+ "parameters": 22146048,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "layernorm",
+  "mlp": "gelu",
+  "bias": true,
+  "n_kv_head": 2,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1864,
+  "tinystories": 1.2709,
+  "shakespeare": 2.2874
+ },
+ "next_word_accuracy": 0.5853,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 46.9,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe final draft was published at the end of the year 2000. Last year, the Ministry of Health and Human Services, the Ministry of Health, the Ministry of Health and Human Services, the Ministry of Health, and the Ministry of Health, the Ministry of Health and Human Services, the Ministry of Health and Human Services, the Ministry of Health and Human Services, Ministry of Health and Human Services, Ministry of Health and Human Services, Ministry of Health and Human Services, Ministry of Health and Human Services, Ministry of Health and Human Services, Ministry of Health and Human Services, Ministry of Health and Human Services"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present question, the term is used to refer to a different object. This is a common term for objects to be found in the object. All objects are objects in one object. Some objects have a different appearance than others, because they have different characteristics. The objects have different attributes. They have different characteristics, some of them are more formal. It is used for the purpose of drawing an object, and for the purpose of drawing an object. It is used instead of drawing it. You can also see how the object is made of.\nHere are three general types of objects in another"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty and a great deal of pressure, so it was enough to kill a small fish. The ship had a large boat and a heavy metal that would have to be found on the side of the ship. It was not as simple as the ship, but rather was the same as the ocean.\nThe ship’s first vessel would be a massive vessel of steel, which had no idea exactly how it was from the original ship’s. There was no doubt the vessel would have to be kept in it.\nThe first vessel of the ship was a small ship that was made up of oil"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head as he got down the head, he said, because he was going to be sitting in the morning.\n\"It's a sad thing but I was going to get this one,\" said the cat, \"but it's a little bit about how you will get to this one.\"\nThe cat went to the cat again and was then going to the cat. He asked for a cat in the first half of his life.\n\"I really didn't like to see, he was going to go to the cat on the head, but I'm going to eat to see if I was"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the ancient times of the dinosaurs, which were probably made from the dinosaurs that evolved into the dinosaurs, or the dinosaurs that were believed to have existed in the animal kingdom of the sun, may have been more or less so than it would have been.\nThe fossil record of the dinosaurs was found in the western part of the world, as far back as the early 20th century. The evidence, however, suggests that the dinosaurs were the first animals to be found.\nThe dinosaurs were the first animals to be found inside Earth, the dinosaurs in different types. They were first discovered in the late"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the different factors that influence their learning. This lesson will begin with the students’ understanding of the two factors.\nDuring the school year, the students will learn about the factors that affect it, how they change, and the relationship between their learning and learning. They will build themselves in a fun environment that will be able to be used to help their learning happen.\nOnce the students are introduced to the class, the students will then be able to share their findings. They will also learn to understand the relationship between the two factors. The students will learn in their own hand. The students will"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the center of the river, and the other three water boils at the base of the river.\nDenties can be difficult to understand because they often need to be treated by drinking the water. Most women drink water and drink water. This leaves them more likely that they can find themselves drinking if it is not. However, drinking them can also lead to health problems.\nDenties can also lead to serious health complications. If your child is taking a fluids drink, drinking fluids, drinking water, drinking water, and drinking water, it may be too late for them to drink during"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. The best way to learn a new language is to choose a new language. The first one is to read and learn a new language. As a whole language, you will learn the new language from a foreign language and learn new languages to a new language.\n- The first two of the first three of the first 6th languages in the Old Testament are spoken about:\n- The second one is the second one, for that, or, of that,\n- The second one is the fifth one, and is the sixth one.\n- The fifth one is"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will have a lot of money. And you shall have a lot of money. I say, that you shall have all you have money, you shall have a small amount of money. And I say, that you shall have a large amount of money to pay for your money. And you shall have a big amount of money to pay for you. And then you shall have a small amount of money to pay for the money you have to pay for you. And you shall also have a small amount of money to pay for your money. All you have to do is look at the average rate"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given the name of the local council, named “The Vassa.” The church, and the house was opened on 5 December 1755 and was constructed after the construction of the new church.\nThe Church was a small colony that was located in the church (as of 1792), a square section of the church (a square section of the church) and a part of the church. The church is located in the west-east corner of the church, just east of the church. The church was built in the 18th century and the church was built in 1797 by the Romans"
+  }
+ ]
+}

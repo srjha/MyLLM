@@ -1,0 +1,75 @@
+{
+ "model": "baseline-s1",
+ "device": "mps",
+ "parameters": 23328768,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "layernorm",
+  "mlp": "gelu",
+  "bias": true,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1812,
+  "tinystories": 1.2614,
+  "shakespeare": 2.2372
+ },
+ "next_word_accuracy": 0.5987,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 54.5,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe final point is that a sub-billion-pity computer is not a computer but a computer is not a computer. The main reason why it is so important is that the other computer is essentially a computer. Instead of having a central computer, it needs to be a computer that is either a computer or a computer.\nThe next time you need to use the computer, it needs to have a computer that has a computer that has no special characters. Most people need to have a computer that it uses a computer because it allows its computer to be able to use the computer with computer."
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the police, we will be asking the person to give a call to his own and the police. In fact, the police, the police, and the public, are working on an official, the police.\nThe police, as well as the police, are looking at the location of the police, and can be told about the area and the police. The police also are looking for what they are doing for the police to pay. That is why police, or the police, are looking for a place for the police to take their own work.\nThe police also have the right to"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more good of the knowledge, than it was possible to know what could be done.\n- If the task was to do things that were done, it would be an excellent example of the task of thinking.\n- A student would, if they were to take the task at their disposal, would have thought the task would be a good thing.\n- A student would have had a fine job in the class.\n- If the task be a good thing, it would be an excellent task.\n- A student would have thought the task to be an excellent task.\n-"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head as he grew up for almost 100 years. So is how the cat’s head is moving around.\nIf you look at the cat’s neck, you can also look at the head and look at the ear from the body. If you look at the head, you can then look at the neck as you see them.\nI use the head as an example, but if you look at the head, you can also look at the neck as you see it, the head as well as the head as you see it.\nIt is not an example, but rather an example"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the universe, and the evolution of the universe that evolved into the universe, or the history of the universe, has a fascinating history.\nThe history of the universe and the evolution of the universe is a very important one. It is often called a \"breathing\" or \"theodictic\" as it takes two to three days in the formation of the universe. It is a very interesting theory that the universe is a separate universe, and the universe is the same. It gives the existence of the universe in a separate universe. It is also the most important"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the different types of physical movement, physical movement, body composition, and physical movement.\n- Read about the different types of physical movement.\n- Practice breathing exercises; learn about the different types of physical movement.\n- Use a variety of different techniques and techniques to build the correct movements.\n- Use physical movement techniques as a means to keep the movement and rest in the body.\n- Use a variety of different techniques and techniques.\n- Use the exercises as a means to increase the movement and rest in the body.\n- Practice breathing exercises.\n- Use a variety of"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the center of the river’s water.\n- To run a water-tight stream\n- To run water-tight, use a water-hungry, or a water-tight tube\n- To allow water to dry up.\n- To run water-tight, water-tight, or a water-tight tube (a water-tight tube or a water-tight tube)\n- To run water-tight tube and carry it to a water-tight tube.\n- To collect water, use a water-tight tube.\n- To be taken out of water-"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words. You will learn the meaning of your language. You will learn those words by taking the action of its name into the language. You will learn the meaning of your language. You will learn the meaning of your tongue and the meaning of your tongue.\nMany studies have shown that students are able to read better using sound. The students can learn more and learn better in order to get to the meaning of a word.<|endoftext|>Katina’s Beal: How You Can Use the Ealing industry\nIn the early 1970s, the development of the Ealing industry was much"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the first king of Kandong, who were the first ruler of Kandong, were the first king of Kandong, who fought for the rule of Kandong, and was the first king of Kandong and Awein, the second king of Kandong and the last king of Kandong. The king was then king of Kandong, and then king of Kandong and Awein of Kandong, before king of Kandong and Awein, who was very weak and had a strong control of Kandong and"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given to the family in which they had been given the order of the assembly. The meeting and assembly were also made of the two pillars, and are usually provided for the assembly, and are also given by the head of the head of the body, which may be given to the head of the body.\nThe most useful of all is the body of the body, which is composed of the three core components.\nThe body of the body forms a special part of the body, which is the body of the body.\nThe body of the body is composed of three external organs, one"
+  }
+ ]
+}

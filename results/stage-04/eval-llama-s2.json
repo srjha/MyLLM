@@ -1,0 +1,75 @@
+{
+ "model": "llama-s2",
+ "device": "mps",
+ "parameters": 23204736,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1683,
+  "tinystories": 1.2521,
+  "shakespeare": 2.2539
+ },
+ "next_word_accuracy": 0.598,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 73.2,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\n- The standard system for a system that uses information and information about its products to store and track its information.\n- The standard system for the production of a product, or the product of a product, or any other combination of its products or services.\n- The standard system of a system or service that provides information, or information, to store information in a system, or to store information in a system or service, or to store information in a system.\n- The standard system of an equipment or service that runs along a device or service.\n- The standard system for the process or"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present, we must not be surprised to see, as we know more about the past. And we must not be surprised to see too much of this. Thus, we must be careful, to be alert, to be mindful of the past, that the future should be open to the present, and that the future should be close to the present.\nThe future also depends on what it is, and what it is, what it is. It is, not, but it is. The future, in the future, is that it is not the opposite of it. It is the"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty in identifying the underlying mechanism that exists within it. It was quite possible to find the exact mechanism of the original ‘particle’ and ‘particular’ in the presence of a ‘signic’ receptor on the inner layer of the brain, and to be able to identify the ‘brain’ receptor in the ‘select’ or ‘critus’ receptor. The ‘brain’ receptor was also identified by the presence of a PCT receptor, a protein in the brain that forms the main receptor.\nThe ‘brain’ receptor, associated with the ‘brain’ receptor (the ‘"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the same foot, then had his head, and said, \"I am going to go and go to the dog. Do you know that you have the same way?\"\n- The cat had to go out and talk to you, so he went.\n- If the cat was out, then he said, \"I have lived in the cat, who has been in the cat for a long time. You have the cat not in your house, where you were in the cat, who has been in the cat.\"\n- You knew that this was the cat's very first choice, and that"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the universe are not all made out of the same natural evolution, but rather the result of an evolution over two or three generations. For a human, that is not the fact that the development and evolution of the universe were based on the evolution and evolution of the universe.\nThese are the reasons why the development and evolution of the universe were made based on evolution. The first is the theory of evolution and its origin, that the human evolved from one another in a natural environment. With many theories, it is the theory of evolution that has been proposed by some. There are"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the role of the physical body in the human body. While this is a very crucial part of human life, it is important to note that the physical body is not the only organ of the human body.\nThe physical body is a unique organ in the human body which is the organ of the human body. It has two parts that are the physical body and the physical body. The human body is the organ of the human body.\nThe physical body includes the organs of the body. The human body contains a network of cells called the central nervous system. Each cell has a unique system that"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake and the river to its surface.\n\"We're seeing the water running out of the lake,\" says Lee, where he hopes to help build the Lake, which he says will be a big step toward the restoration of the lake.\n\"What's going on with the water goes back to the lake, and there's no need to pay for it,\" he says.\n\"The Lake is very important,\" he says. \"There's no need to worry about it. It is the first permanent water in the lake to have been used for the past 30 years.\"\n\"The"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. Be sure to learn another language that’s ready for you.\nYou might be aware you still have trouble reading. This is a great way to learn new language.\n- Learn new skills and skills\n- Learn new skills to develop.\n- Learn new skills that will enable you to learn new skills and skills.\n- Learn new skills in order to get to the best of your skills.\n- Learn new skills, skills, and skills that will enable you to learn new skills and skills.\n- Develop new skills in your area\n- Learn new"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the people of the KING HYKYKTH HYKHYKTH HYKTH HYKTH HYKTH HYKBHH HYKTH HYKTH HYKTH HYKTH HYKTH HYKHYKHYKHYKHTTHYKTH HYKHYKHYHKHYKHYTW HYKYSYPAT, or HYKYOYKTH HYKN KYKH"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and tried to read the stories of the people in the temple.\n“When you read these stories and I have been reading these stories in the temple and I will be able to read it in the language. The story is a story telling the story of the people who made the great story of that land and its inhabitants. It is an important story that will be heard here because I have learned to read the stories of people that would be told to see the world and the people that gave the story.”\nThis book is an example of how I have used this book to be of great importance to me"
+  }
+ ]
+}

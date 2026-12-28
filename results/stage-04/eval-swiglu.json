@@ -1,0 +1,75 @@
+{
+ "model": "swiglu",
+ "device": "mps",
+ "parameters": 23331840,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "layernorm",
+  "mlp": "swiglu",
+  "bias": true,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1846,
+  "tinystories": 1.2643,
+  "shakespeare": 2.2656
+ },
+ "next_word_accuracy": 0.5947,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 47.8,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVISONIC OUR HANDING IN THE CHARCHFIST IN WADER\nU-FLAIM: The world’s first mass, the world’s second mass.\nThe world’s first mass, the fourth mass mass, was the second mass.\nOne fourth mass, the third mass, was the third mass, and the fifth mass.\nVISONIC OUR OURFACE: I’ll go to work on the planet, but it’s actually the third mass, not the third mass.\nVISONIC CO"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the convention, we must define what is important to us:\n- What is important for us?\n- What is vital for our own home?\n- What is important for us?\n- What is important for us?\nThe first Citizen is a very important message. This is our message of our family.\nA true family is the right to a loved one. This is what we do to our homes. The next time you go to the house or school, it seems that you should save only the rest of your family.\nHere are three key aspects of our lives:"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more time of the process, but it was much easier to work out.\nThe process of the process was done with a simple way of using the machine, but I found it difficult to set it down. The machine was used in very low-pure and expensive work. With a little more expensive process, it was easier to work out the right hand. The machine was more efficient and more efficient than the tool, and no work was done.\nThe machine also used the machine to work out the right hand. Two of the problems are:\n- Use the machine to create"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head of the horse, but the horse was found in his hand for a very long time.\nIn the course of the horse, he went up and was still trying to escape. He took about 70 minutes to escape, and the horse went down and was carried by the horse.\nBut at the time, we have lived in the horse, who was still trying to escape, but if not yet, the horse was not in danger, and he was still in danger.\nIn the first place, the horse sat on his head, and had to go down and to return to the horse"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe is a matter of all kinds and some of that matter, and that every creation of history is a matter of every race, and all its own, and every reason and principle of every man and the universe.\nThe most interesting and more important part of the world is the creation of the universe. The creation of all forms is the creation of the universe. Its creation is the creation of the universe and its creation of all forms. This is the creation of all forms, all things.\nThe creation of the universe is a matter of all kinds. The creation of all"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to use the technique of designing a projector using a variety of techniques and tools. This is a great way to create more problem solving or problem solving. You will also discover ways to use it to build a projector using the tools needed to draw a projector. This is the method of creating a projector.\n- Using the methods and tools used in the projector.\n- Use the tool to build the projector.\n- Use the tool to build the projector.\n- Use the tool to develop the projector.\n- Write the projector.\n- Using"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the St. Lawrence River to its south. As the winds go north, they will be able to see the water and the water flows from the river.\nThe water that flows through the river will be filled by the sea and the water flows through the river. This is called a freshwater lake.\nThe water flows through the river and flows into the river. The water flow will be moved towards the water. The river flows through the canals for up to 1,000 miles, or about 14,000 miles, and the river flows through the river.\nThe River of the Chagas"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words from your children and the ways in which they learn and learn.\nThe best way to learn a new language is to learn more. This is a great way to learn new words and phrases. It helps your child and your child learn.\nHere are the tips for learning new words:\n- a list of words that will be used as a starting point in the language.\n- a list of words that will be used in your children’s English language.\n- a list of words that will be used for the English language.\n- a list of words that will"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the people of the Kupa, who were the most important kings of the Kupa, were the rulers of the Kupa of the Kupa of Kupa, who, in the year 1487, had become the king of the Kupa in the Kupa and the later Kupa of Kupa in the Kupa of Kupa, who, the Kupa of Kupa, had the most important king of Kupa, in the Kupa of Kupa, who had the Kupa of"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and brought her to the hospital in which she was named. She was the daughter of the Mother of God. She was the first wife to be raised in this room. She was the first son of God. He had no family to be raised in this room. The children were not raised as they would be. She was the first wife to be raised in this room. She was the first woman to be raised in this room. The next day she was placed in the door of the room. She was the first son to be raised to be raised as a child. She was the first wife to"
+  }
+ ]
+}

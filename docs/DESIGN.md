@@ -195,7 +195,7 @@ same seed sees exactly the same batches even though building them uses the globa
 with seeds 1, 2 and 3; a change counts as better or worse if it moves FineWeb-Edu bits per byte by more than twice
 their spread, compared with the baseline of its own seed. Better changes are kept, and so are no-bias, RMSNorm and
 grouped-query attention when they are no worse (`--rule simpler`, the default; `--rule strict` keeps only better
-ones). The script skips runs already scored, resumes interrupted ones, carries on past a failed run, and writes
+ones). Besides the single changes it runs the Llama layout (seeds 1 and 2), the kept changes together (`winners`), and `winners-no-gqa`. The script skips runs already scored, resumes interrupted ones, carries on past a failed run, and writes
 `results/stage-04/table.md` and `summary.json`.
 
 ### Evaluation and checkpoints

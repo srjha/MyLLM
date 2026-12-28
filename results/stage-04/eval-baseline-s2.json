@@ -1,0 +1,75 @@
+{
+ "model": "baseline-s2",
+ "device": "mps",
+ "parameters": 23328768,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "layernorm",
+  "mlp": "gelu",
+  "bias": true,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1824,
+  "tinystories": 1.2617,
+  "shakespeare": 2.183
+ },
+ "next_word_accuracy": 0.602,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 54.7,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\n- The number of O-shaped pieces (from the side of the tree to the top of the tree).\n- The number of O-shaped pieces (from the side of the tree) to the side of the tree.\n- A name of the number of O-shaped pieces (from the side of the tree).\n- The number above the tree ( from the side of the tree).\n- A name of the tree as shown above.\n- A letter of the tree, from it, from the side of the tree.\n- A letter of the tree with one letter"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present\nWe must not accept it, and for each child to be on and for all. In fact, the child must be given a special, non-convenient name to which the child is given the name of the child, as in the case of the child, but the child is given the name of the child.\nWe must not accept it, except if it is given, and for any child to be given a special name which represents the child, it is given the name of the child.\nWe shall not accept it, but if it is given, it"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty associated with the condition. The symptoms of the condition often caused by a lack of awareness among the patient, which could take a few years to come. This is especially true in a short time period. It is therefore not known whether the condition, if not treated, might be caused by a lack of awareness of the issue.\nThe most common symptom of a condition is that the patient gets a little more attention than the patient’s. This is because it is not enough to be treated as an alternative to a full awareness. If the patient is suffering from a form of mental illness, it"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the tree as the sun-like and the cloud-like is the vaji, and a large white, green cloud-like appearance that would be considered a golden star.\nThe cat is about 70 years old when he had a horse named Oram. If the cat was a big dog, the cat is about 25 years old. Oram was the female king of the nation, and his wife, Oram, was a man named Oram. The female king was a king named Oram as the king who was a king. At the age of sixteen, Oram is the only"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and the interaction of a single universe in a single universe is not about the same. The study of the universe by which two types of life were studied, is not related to everything and the effects of nature and the phenomena of nature.\nThe study of the universe is not about the world as it has its own possible course of action. They are not merely the natural world, but the universe. They are the originals of the universe to be the universe.\nThe study of the universe is very similar to the development of the Universe. These two kinds of events can be described in"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the impact of their time in the classroom using the classroom while completing the lesson. This lesson will help them gain more control on their learning and develop a sense of responsibility; as a result, they will also learn to connect and solve a variety of different problems.\nIn this lesson, students will learn how to work with the teacher using the lesson. They will then develop in class as the teacher uses the lesson to create a lesson.\nThe lesson will include the lessons that will be presented to the students through a lesson. They will use the lesson in each lesson as an activity to help students"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake.\nA team of researchers from the University of California at San Diego, University of California, was able to study the changes in water patterns between the years 2000-2013. They analyzed water temperature data from the University of California, San Diego (Cohu and San Francisco).\nThe study was supported by the University of California, San Diego and the University of California, San Diego and University of Colorado, using data from the University of California to date.\nThe study also investigated water temperatures and the influence of water, water, and water temperature in the lake for years that allowed the"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn language. You can learn the language if your students learn and use it in a variety of applications.\nStudents learn language skills and learn the language they have learned.\nIf you need help from the team, call a Ticket, or call your computer.\nTo get free online:\n- Contact: (3) 713-7225.\nYou can find: http://www.pap.co; www.pap.co.uk\n- Call your school doctor or teacher number (7) 239-432-4777.<|endoftext|>The"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will have a lot of love with your children; but you might be wise to give them some of you with good moral advice; but, since they are wise to be good, they must be good to be good and good.\nSo, you will need to give up your children.\n1. What do you mean when you are ready to give up?\n3. Do you have a little joy in the world?\n5. What do you mean if you are ready to give up?\n6. How do you know if you are ready to give up your children at all"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and told her she told her to go to the city.\nShe said, “If you have any trouble, do not go to the city, what are you going to be?”\n“I don't know why. You can't do anything.”\n“I am going to get up to you and say, “I want you to go to the city or city, I don't have any trouble getting up to that.”\n“I don't have any trouble with yourself.”\n“It's going to go to the city to get to the city.”\n“I can't go to"
+  }
+ ]
+}

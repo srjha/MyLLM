@@ -1,0 +1,75 @@
+{
+ "model": "winners",
+ "device": "mps",
+ "parameters": 22025088,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "gelu",
+  "bias": false,
+  "n_kv_head": 2,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1743,
+  "tinystories": 1.2552,
+  "shakespeare": 2.239
+ },
+ "next_word_accuracy": 0.6053,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 43.2,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\n- The word “vor (nv)” has been used for writing.\n- The word “vor (nv)” has been used for writing.\n- The word “vor (nv)” has been used for writing.\n- The word “vor (nv)” has been used for writing.\n- The expression “v” has been used for writing.\n- It is used for writing.\n- It is used for writing.\n- It has been used for writing.\n- It has been used for writing.\n-"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the next question, let us see it:\nWhat is the issue here?\nWhat is the issue here?\nWhat is the issue here?\nWhat happens here?\nWhat is the problem here?\nWhat is the issue here?\nWhat is the problem here?\nWhat is the issue here?\nA good answer to the problem here is that there’s a problem in the community. What is the issue here?\nWhat is the issue?\nHow is the issue here?\nWhat is the issue here?\nWhat is the issue here?\nWhat is the"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more water than the water itself. After the water and after a few minutes of water, water was returned to the water by the wind. The sun was also gone, a great deal was added to the water as it was being carried, and the wind speed was also increased. After a few minutes of water, the wind was carried by the wind, and the wind was carried by the wind and the wind was carried by the wind to the ground area. The wind also took the wind to the wind, and from the wind the wind was carried to the ground as it was in the"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head as he grew up for the birth of the baby because he was still a child and a man.\nHe was also born in Mexico. His father was the mother of the baby and the father of the second child. He died in the family.\nHe was born in Spain and then in the diocese in California. He was born in San Francisco. He was born in the diocese of San Francisco.\nHe was born in the diocese of San Francisco. He is the first child of the diocese of San Francisco. He was born in California. His father is the only"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe is a matter of fact. But what is that about the creation of a new universe?\nA new generation of new ideas and ideas come to this conclusion. They can be expressed in many ways:\n- In order to the world, and to the world through science, the universe has to become interconnected.\n- In addition to the human body, all our ideas, and so on.\n- In order to understand the human world, all the natural world is the universe.\n- In order to be the living of the world, and to be the world,"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the different factors that influence the composition of the different types of food and drinks. This will help students understand the different ways they consume or consume foods. You will also learn about the different types of foods you eat. Your next step will be to prepare your students for the different types of foods you eat. They will also learn about different types of foods and drinks that you eat. Your students will learn about the different types of foods and how they influence the different types of foods like fruits and vegetables. They will learn about different types of foods and beverages that you eat.\nThere is a general"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level for a while, and the water is absorbed by the water. I don’t think the water may be contaminated by the water. I don’t think that water is the only way to maintain the water’s effectiveness.\n“What about the water which can be carried out if it is contaminated with the water,” said Channal Yusik, assistant professor of marine biology and oceanographer, in the Department of Environment and Environment. “And how do we get to the water and the water? We’re going to see how much water can be lost to the"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words. You should learn the meaning of words from the words in your head.\nThe best way to learn is to read and learn words while reading. As you start to learn, you should learn to read from your own point of view. This is the first step to get your students to read.\nWhat is spoken?\nThe best way to learn a language is to learn: to become able to read quickly and to understand, to be able to learn all the other language.\nWhat is spoken?\nPearling is a process that begins with a process through which you"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the people of the land of Israel, shall make the most of these men, in every place, the most of all; and, since they are the people of Israel, as they are, and in every place, and the people of Israel, the people of Israel are the ones of the nations of Israel, Israel, and Israel, and do not mean, they shall be the people of Israel, and the people of Israel are the nations of Israel, the people of Israel, and the people of Israel, which are the people of Israel, and the people of Israel, and the"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given the door. It was a hot and dry day, and the man was waiting for the door and ready to be opened.\nThis door was a hot and dry place in the house. It had a high-ranking door but it was not an official meeting area. It was a square of the house and was an office. It was a place for the house to be built.\nThe house was a church. It was a house that was well known as the church. It was a place for the house to be built by the people of today. It was a house for"
+  }
+ ]
+}

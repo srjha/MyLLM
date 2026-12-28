@@ -1,0 +1,75 @@
+{
+ "model": "rmsnorm",
+ "device": "mps",
+ "parameters": 23323776,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "rmsnorm",
+  "mlp": "gelu",
+  "bias": true,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1822,
+  "tinystories": 1.2612,
+  "shakespeare": 2.2003
+ },
+ "next_word_accuracy": 0.5867,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 48.1,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe U.S. is already working towards the launch of the Space Exploration System System (TIA) for space exploration. It will give the world an ability to build a space for Space.\nThe mission is a combination of multiple missions to space exploration, the mission and the space craft. The mission is for students, teachers, and teachers of science in a variety of fields.\nThe mission is to:\n- Earth - Mars, Mars, Mars, Mars, Mars, Mars Mars, Mars, Mars, Mars\n- Mars - Mars, Mars, Mars, Mars, Mars, Mars"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the next question, the best time is ever a time for the entire community to start thinking about. In fact, the time is the time when many people assume their own ideas, and our collective goals are the work of a community that is the same. If you do, you are more likely to take the time off to something that is different from the other. If you are, you are likely to be more likely to get better in the past.\nIf there is more than one community in the community, the next question is: What is the difference between these two groups?\nWhat"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty and only a few hours would be able to go through and go back to the scene. Then, as the children said, \"The way it went was to use their name to describe the things that changed the world as it was being described, and to be a little more precise. They thought it was a lot simpler to go through and come up with a more sophisticated way of thinking around the world and making themselves aware of the things. There was no need for this to happen to the child of the age that they needed to be familiar with the things that really happened in the world. I"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the tree as he grew up for the purpose of doing the music, but he died on the ground without being picked.\nIt was a sad and powerful story that makes the cat more interested in finding the world, but he still had a very short time in the play. He was also the youngest cat to play, who kept the cat in his back and the other cat to play at the same time. He was the only cats in this region, where he was the first American child. He was the only cat in the world, and he did not even have an English-speaking male. He"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe, while the universe is not the only one that can be found in every sphere.\nThe evolution of matter, like the universe, is a way of thinking not only about everything but also about the universe. In fact, the universe is the only one that can easily be found in the universe. The universe as a single particle of matter is the very existence of the universe, so the universe is the only one that can be found in all of the universe.<|endoftext|>What we’ve already seen before, the world is a truly unobtrusive world. There are"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the importance of being a successful teacher. This lesson will teach a range of math skills and skills.\n- How to teach a variety of math skills: Math literacy, math, science, and math.\n- How to teach a variety of math skills.\n- What is the purpose of education? Math literacy, math science, and math arts are the goals of an elementary school.\n- How to teach a variety of math skills.\n- How to teach math skills in an elementary school.\n- How to teach math math skills in elementary school.\n- How to teach math"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at high and low pressure environments.\n\"We're working with these sources,” says Dr. Tom Hoehne, “they're helping us move towards a greater level of safety and efficiency. They're working on the new technology, which means that we can take the next step in the future to take it to a greater level of safety.”\nIn some cases, the company will be using a device that's also using a large scale technology for improving user access.\n“I've made a lot of efforts on the part, not just to be involved in the use of traditional hand-eye"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. The best way to learn a new language is to choose a new language. Learning a new language isn’t just a new thing. It is also a new language.\n- Learn a new language and learn a new language. Read on.\n- Learn new language. Learn a new language using spoken words and spoken words.\n- Learning a new language. Learn a new language without a new language.\n- Learn a new language. Learn a new language without a new language without a changing language.\n- Learn a new language. Learn a new language without"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the first king of Kartau, made the king of the kingdom of the Londes, the king of the Londes, the one who lived there during the reign of Kartau in China and the one who lived in the Tianjong state of the Tianjong state of the Tianjong state of Deng. The king of the Tianjong state of the Tianjong state of Kartau, the king of Tianjong, was also the king of Tianjong and the king of Kartau."
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and told her she had gone to bed. He was forced to sleep and sleep, and with the help of her husband, she went to bed, and she was forced to sleep to bed. She had only had to use a glass so she could not see it. (You would see this picture as the day of the war, but I didn’t think that was the day of the war.)\nAnd if she wanted to stay in bed, why should she still use the glass as a way of getting off the glass?\n“I don’t think I should say, my family should"
+  }
+ ]
+}

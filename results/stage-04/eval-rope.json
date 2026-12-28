@@ -1,0 +1,75 @@
+{
+ "model": "rope",
+ "device": "mps",
+ "parameters": 23230464,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "layernorm",
+  "mlp": "gelu",
+  "bias": true,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1645,
+  "tinystories": 1.244,
+  "shakespeare": 2.2192
+ },
+ "next_word_accuracy": 0.5927,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 48.2,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe U.S. is the leading producer of electricity and is among the world’s leading producers of electricity.\nThe U.S. is the first country to take in electricity. A large fraction of the world’s electricity comes from electricity.\n“If electricity is produced and produced, the United States will use the less renewable energy source. The United States is the world’s second largest source of electricity, and the country has no electricity.\n“And that’s the only way it uses electricity.\n“The United States is one of the largest producer of electricity. It"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the convention, we must not accept it. We must admit that it is not possible for us to accept it. When everyone is concerned with it, it is impossible to accept it. Some, both sides of a particular community, must be the same. If it is possible, we may not accept it. In some, we cannot accept it. It is impossible for our people to understand what it is. If the people are in harmony, it is impossible to accept it. If we are in harmony, only the people are in harmony. So let us know that it is impossible to accept"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more comfortable with the process, but it was much easier to follow up with the fact that this new technology could prove to be effective in the long run. This may well be the case with using traditional digital technologies as a tool for the generation of digital technologies.\nThe next step is to enable the digital device to be useful for a variety of reasons, including the fact that it's being used and that it's increasingly easy to use the technology as a tool in this situation. Furthermore, there is much that is needed to support the digital device to be used in the long run.\n"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the same day he was standing for the night. He was in turn standing on the same day.\nIn the morning the cat sat on the same evening. He was standing for the night. He was standing as a very close officer. He stood on the same day. He was standing for six days to eat. He kept his head in his back and the head in his back. He sat in his back with the head and was standing in his back. He stood three times, he went to the head and the head on his legs. He had to go to the head and standing until he"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe is a matter of evolution.\nAn interesting way to get the reader to understand the history of the universe is by taking the example of a model with an arrow, and then making a mistake with the formula. In order to get the reader, it is essential that they understand the basic principles of the universe, as well as the principles of the universe.\nIn order to understand the basic principles of the universe, the reader must understand the basic principles of the universe. In order to understand the basic principles of the universe, a reader must be familiar with the basic principles of"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the impact of their physical performance on physical performance, physical performance, and physical performance on a daily basis, including physical performance on a daily basis, physical performance on a weekly basis, and physical performance on a daily basis. Children will learn about the impact of physical performance on physical performance on physical performance on a daily basis, and will learn how to use physical performance on a daily basis, including physical performance on a daily basis.\nThese questions may include:\n- How do physical performance in the first place affect physical performance on a daily basis?\n- What do men with physical performance on their"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at water and water for a while, and the water is not that much easier. I don’t think the water got this stuff down. However, I don’t think that water is the best solution to a problem, and I think it’s best to add that with a water bottle or if it’s water.\nAnd how can you get it done?\nIf you are trying to make a difference, you probably have a better understanding of how water works. So, here is the answer.\n- When, what, let's see how to use water for water to help"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn in a way that isn’t possible for you. Many people are unaware of this and learn how they are going to help them learn. This is a great way to learn how to work on the internet and how to use it for a long time to develop.\nWhat are some of the advantages of learning a new language?\n- A successful language and a very hard way to learn.\n-a highly structured language that has a hard time, not just one that is difficult to read.\n-a simple language that enables a single language to learn.\n-a language that"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who will have come to the name of the Lord shall come to God, and will never say to them, and shall stand in the name of the Lord. And the Lord shall be a king, and he shall be a king. And his father shall not go up there with the Lord. And his father shall go up there with the Lord, and his father shall not go up there.” You will be an Lord, of the Lord’s sons, and of the Lord. I know all the other, of the Lord, and of his brother, and of the Lord. But God will"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and opened her room for her to hear the men, and asked to find themselves in the church. She had been asked to show the people of the Christian faith, and the people of Israel was killed by the people of Israel. The people of Israel were killed by the Jews. To be of that name, according to the Bible, the people were killed by God or the Jews. They were given the place to stand for their own protection. They were given the place of their God to the people of Israel. They were given the place to stand for the people of Israel, of the people of Israel"
+  }
+ ]
+}

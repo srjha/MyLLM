@@ -1,0 +1,75 @@
+{
+ "model": "baseline-s3",
+ "device": "mps",
+ "parameters": 23328768,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 256,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "learned",
+  "norm": "layernorm",
+  "mlp": "gelu",
+  "bias": true,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1845,
+  "tinystories": 1.2738,
+  "shakespeare": 2.2937
+ },
+ "next_word_accuracy": 0.6153,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 49.1,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVISMIC OLEY: RITUIL RENFYES AND THE FAST DARIET.\nWhen the world war came, the world seemed to be a whole.\nIn the next two years, people have been trying to understand how the world is changing and how much the world is changing.\nWhat happened there in the next seven years?\nThe world was so complex that, in the last six decades, people have been trying to understand how the world was changing and how much it was changed. In the last half of the last four years, people"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the present, we must define what is important and what is important to us.\n1. This is not to define what is important as a simple, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, non-linear, nonlinear, nonlinear, non-linear, non-linear, non-linear, non-linear, nonlinear, non-linear, non-linear, nonlinear, non-linear,"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more to the public than ever.\nAfter the final act of the Civil War, the people of the United States were working on a plan that was to increase their skills and understanding of the different types of people as well as the various types of people.\nAlthough the United States had a huge economy, with the exception of the U.S. economy, the United States had the largest population of people having been living in the United States. In the United States, more than 30% of the people were living in the United States, according to the U.S. economy.\n"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the bed of the horse, for the purpose of the horse’s meal.\nPossible Facts about cats\nAn adult cat, usually found in North America, is a cat that is a large, long, black, and light brown, with its brownish fur. Most of the cat’s food comes from the cat’s diet, but it is typically found in the animal’s food storage, which is more than a few inches long.\nThe cat’s diet is typically rich in minerals, proteins, and fiber.\nPenching the cat’s diet is an essential"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the universe, and the origins of life, is a fact of the past or of history. It is perhaps the most interesting and important point in this area of evolution and history, and many of the earliest people of the world have come to believe in the origin of life.\nTurning to the evolution of living organisms, it is believed that the origins of life were created by means of life. This is the first time to understand the origins of life in a natural world.\nThe idea of life in the world is a theory of life that explains itself. There are"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the different factors that influence the production of new products. While this lesson is not a single approach, students gain more understanding of the same factors that influence the production of new products, whether it is the product of the different products. The lesson will be given as a class, then they will discuss the specific topics mentioned in the lesson.\nThe lesson is also presented below in the lesson.\nA lesson is one of the main elements that may influence the production of new products like butter, milk, eggs and dairy products. The lesson is described below.\nThe lesson is presented below.\n"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the center of the home.\nThe green-linders can be used in outdoor applications.\nDuperage is a natural light that can be used to power a room or the room.\nThis is a great example of the combination of blue-plated white and blue-alive power, which is produced by the glass-metal and glass-based electricity generation system.\nC. The green-linders are usually made of glass-based household waste using a lot of the material.\nB. The green-linders use a lot of light to"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn a new language. All the languages are written on the same pages as those of English.\nWhen you are going to the right time for your child to learn English, start by learning English from the internet. Your child will learn a new language and learn a new language.\n- The language will learn a new language, which will help teach your child’s language.\n- Reading to become more efficient and accessible online.\n- Reading to read, build confidence in your child’s language.\n- Reading to read and write to your child.\n- Reading to read and"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will have a lot of resources.\nThe next time you get a good start, you will be able to have all the resources in place with the same resources.\nIn addition to these, you will also have a great deal of information about your country.\n1. The people who make the country and the people at the end are not only a part of your society but also a part of your community.\n2. We are working on this page.\n3. I have all the information, or something to write down about.\n4. The people who make the country and"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and opened the door door.\nIn the summer of 1596, the house was closed with three and a half-folding of the building, and in the same year the house was opened, but only by the end of the year the house was opened. The house was closed, and the house was closed with the two sides. The house was closed with five pieces, and the living room was closed with three pieces, so the house was opened with three pieces, and the house was opened with three pieces, and the house was closed with three pieces.\nIn 15th century, the house"
+  }
+ ]
+}
