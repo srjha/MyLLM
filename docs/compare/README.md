@@ -51,7 +51,7 @@ In short:
 - **Using fewer threads was faster.** One thread per performance core (12) took 14 to 21% less time than all 16,
   because the 4 efficiency cores held every parallel loop up.
 - **The ports found a bug in the Python version**: the tokenizer's split rule drops underscores.
-- **The ports are three to four times as long as Python.** The backward pass is the hardest part to write, but most
+- **The ports are two and a half to four times as long as Python.** The backward pass is the hardest part to write, but most
   of the extra lines are things Python and PyTorch give for free: the tokenizer's scanner, JSON, safetensors, a hash
   map in C, and the command line and training loop bookkeeping. See [the code](code.md).
 

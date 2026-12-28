@@ -47,8 +47,9 @@ GPU is another 4 times faster still, on a model this small.
 
 **Memory.** C and Rust hold the weights, gradients, both Adam moments and every activation of a batch: about
 270 MB for this model, almost all of it activations (the attention weights alone are 4 layers × 32 × 4 heads ×
-128 × 128 floats, 33 MB). JavaScript needs about twice that, mostly Node itself and the 12 worker threads, each with its own
-JavaScript engine; the transposed copies its backward pass keeps are about 26 MB. PyTorch's figure includes the library.
+128 × 128 floats, 33 MB). JavaScript needs about twice that, probably mostly Node itself and the 11 worker
+threads, each with its own JavaScript engine; the transposed copies its backward pass keeps are about 26 MB.
+PyTorch's figure includes the library.
 
 ## Threads: fewer can be faster
 
