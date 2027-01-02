@@ -103,6 +103,8 @@ def parse_args(argv=None):
     p.add_argument("--save-every", type=int, default=250, help="save the full state every this many steps")
     p.add_argument("--keep-every", type=int, default=0, help="also keep a copy of the state every this many steps")
     p.add_argument("--seed", type=int, default=1337)
+    p.add_argument("--compile", action="store_true",
+                   help="compile the model with torch.compile before training (stage 6: faster steps; saves are unchanged)")
     p.add_argument("--bf16", action="store_true", help="run the forward pass in bfloat16 (stage 2: faster, same loss)")
     p.add_argument("--resume", action="store_true", help="continue from the latest state saved next to --out")
     p.add_argument("--resume-from", help="continue from this state file instead (for example a kept stable copy)")
@@ -143,6 +145,8 @@ def main(argv=None):
     batch_rng = torch.Generator().manual_seed(args.seed)  # same batches for every architecture with this seed
     guard = SpikeGuard(args.spike_ratio) if args.spike_ratio > 0 else None
     print(f"device: {device}, parameters: {model.num_params() / 1e6:.2f}M", flush=True)
+    # Train through a compiled wrapper, but save and load the plain model, so state files look the same either way.
+    runner = torch.compile(model) if args.compile else model
 
     out_dir = os.path.dirname(args.out) or "."
     os.makedirs(out_dir, exist_ok=True)
@@ -240,7 +244,7 @@ def main(argv=None):
         while True:
             try:
                 step = train_loop(
-                    model, opt, splits, max_steps=args.max_steps, batch_size=args.batch_size, lr=args.lr,
+                    runner, opt, splits, max_steps=args.max_steps, batch_size=args.batch_size, lr=args.lr,
                     warmup=args.warmup, eval_interval=args.eval_interval, eval_iters=args.eval_iters, device=device,
                     start_step=step, skip_first_eval=skip_first, on_eval=on_eval,
                     amp_dtype=torch.bfloat16 if args.bf16 else None, batch_rng=batch_rng,

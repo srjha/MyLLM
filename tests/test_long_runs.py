@@ -127,6 +127,16 @@ def test_branching_from_a_kept_state_continues_from_its_step(data_dir, tmp_path)
     assert steps == list(range(10, 15))
 
 
+def test_a_compiled_run_saves_plain_weights_that_resume(data_dir, tmp_path, monkeypatch):
+    monkeypatch.setattr(train, "pick_device", lambda: "cpu")
+    out = tmp_path / "run" / "model.pt"
+    train.main(_args(data_dir, out, "--max-steps", "6", "--save-every", "3", "--compile"))
+    state = torch.load(out.parent / "model.state.pt", weights_only=False)
+    assert not any(k.startswith("_orig_mod") for k in state["model"])
+    train.main(_args(data_dir, out, "--max-steps", "9", "--resume"))  # plain model picks up the compiled run's save
+    assert json.loads((out.parent / "run.json").read_text())["step"] == 9
+
+
 def test_resuming_from_a_save_at_an_evaluation_gives_the_same_run(data_dir, tmp_path, monkeypatch):
     """A save that falls on an evaluation step is written after the evaluation, so it holds that evaluation's best
     loss and random state, and a run resumed from it ends with exactly the weights of a run that never stopped.
