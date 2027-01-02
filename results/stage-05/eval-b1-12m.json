@@ -1,0 +1,77 @@
+{
+ "model": "b1-12m",
+ "device": "mps",
+ "parameters": 11602176,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 4,
+  "n_head": 4,
+  "n_embd": 256,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1281,
+  "tinystories": 1.2403,
+  "shakespeare": 2.0964
+ },
+ "next_word_accuracy": 0.5907,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 64.7,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nThe final draft is written at (1) 2:29\" and (2) 2:30\" and (2) 2:19\" and (3) 2:1\" and (4) [* | * |\n(5) 2:17\" and (1) 2:29\" and (2) 2:29\" and (2) 2:30\"\nNote that the draft does not have the proper draft. I cannot say what I mean.\nIn this article it is generally said that the draft is not written at the last time. It is not written"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the start of the second stage of the second stage, we should know more about the second stage. In fact, the first stage is the second stage, which happens in the second stage. The second stage is the third stage, because the third stage is the fourth stage. However, the second stage is the fourth stage, and the third stage is the fifth stage. Finally, if we start with the second stage, we must understand the first stage.\nThe third stage, when we begin to understand the third stage, we must know that the second stage is the third phase, and we"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty and only to put the hand of the person. It was quite a bit like the great, and the man was a little bit like the whole. It was a little bit a bit of a bit of time. It was a bit of very fine to be a little bad. It was a little bit of an issue that would have been a lot of a lot of people. It had a lot of trouble. It was a little bit of good, but it was just a little bit of an error.\nThe first part of the story was that, in the early days of the story"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the bottom of the horse-lined table, and the cat\u2019s feet were placed on the floor without being attached.\nThe cat\u2019s body was attached to the bottom of the cat\u2019s teeth. The cat could then enter the body for about four months to rest.\nThe cat\u2019s body was attached to the bottom of the cat\u2019s body. This was the first indication of the cat\u2019s body that the cat\u2019s body was attached to the bottom of the cat\u2019s body. It was the same when the cat did not touch the other cat\u2019s body until it"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the universe were the result of intelligent and intelligent evolution that made the universe a powerful and unique way by which the evolution of the universe was created. The belief that evolution and evolution were not only made the universe would be true, but both the biological and the biological processes that the universe was built upon. The ancient Bible says that evolution of the universe in the early modern era, where the age of mankind and its origin were still to be determined.\nThe evolution of the universe was believed to have been a vital element in the evolution of the universe. It is the end result"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the impact of their projects in the Classroom using the student\u2019s resources in the Classroom using the teacher\u2019s resources.\nWhat is the impact of the use of the Classroom on the student\u2019s learning level?\nIt is a great way to get students to know what the classroom is about in our classroom.\nHow do you use the Classroom?\nI love learning about the impact of the classroom on the student\u2019s learning level. It is important for students to understand how they have learned the lessons.\nHow do you use the Classroom in the Classroom?\nI love the Classroom"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at 4 and 5 ft (2) in the water.\nIt is the first water source to be used for water production and where water is needed.\nWater is required to go through the surface of the water, and it is used in the process to be used. This process can be carried out if it is only done in a water source, but for a water source, it can be used to be used, using water so the water is still not needed.\nWater is produced using water as a water source. When, for example, it is produced in the water for the water,"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words. You can learn the basics of your language by adding your own words and by taking the action of others you can help them learn the basics of what to learn and learn.\nThe Importance of Research\nMove and Use\nThe best way to learn is to have a new language that will enable you to learn more quickly and easily through a new language. You can also learn about the language by getting a specific language that has a different meaning, or you can get a new language that is already familiar with the language.\nThe Best Learning Techniques\nMost of the most important learning"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will be in the direction of one of the branches of the forest, and the new branches of the tree shall be planted in the same place, as one of the branches of the trees shall be planted, so that the branches of the trees shall be planted in the same place.\nNow, the branches of the forest shall be planted at the same time in the forest till the forest shall be planted, and this shall be planted in the same place; the branches of the tree shall be planted in the same place, and the branches of the tree shall be planted in the following order.\n"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and told her she had nothing to do with the noise.\nShe was sitting at the door; and I was ready to show my friend again, and I was ready to give me a minute and I would never see.\nA few months later she was having two children.\nThey were born a single child with the arms.\nThey were born a single child.\nThey had no children.\nAnd they were born a single child.\nThey were born four years old.\nThey were born four years old.\nThey were born one time two years old.\nThey were born one"
+  }
+ ],
+ "train_seconds": 5977,
+ "spikes": []
+}

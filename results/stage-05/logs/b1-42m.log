@@ -1,0 +1,15 @@
+$ -u /Users/shran/dev/code/python/MyLLM/train.py --data-dir /Users/shran/dev/code/python/MyLLM/data/shards/fineweb-edu --out /Users/shran/dev/code/python/MyLLM/checkpoints/stage-05/size/b1-42m/model.pt --llama --layers 8 --width 512 --heads 8 --context 1024 --dropout 0 --batch-size 16 --grad-accum 2 --max-steps 3799 --lr 0.0008 --warmup 189 --schedule wsd --decay-steps 759 --eval-interval 379 --eval-iters 10 --save-every 100 --seed 1 --bf16
+device: mps, parameters: 42.48M
+step 0: train 10.4557, val 10.4525 (4s) [no thermal warning]
+step 379: train 5.6504, val 5.6418 (478s) [no thermal warning]
+step 758: train 5.0256, val 5.0313 (953s) [no thermal warning]
+step 1137: train 4.6484, val 4.6543 (1427s) [no thermal warning]
+step 1516: train 4.4639, val 4.4377 (1901s) [no thermal warning]
+step 1895: train 4.2954, val 4.3106 (2375s) [no thermal warning]
+step 2274: train 4.2328, val 4.2349 (2849s) [no thermal warning]
+step 2653: train 4.2063, val 4.1230 (3322s) [no thermal warning]
+step 3032: train 4.1138, val 4.1258 (3796s) [no thermal warning]
+step 3411: train 3.9493, val 3.9842 (4270s) [no thermal warning]
+step 3790: train 3.9478, val 3.8948 (4743s) [no thermal warning]
+step 3799: train 3.8835, val 3.8919 (4758s) [no thermal warning]
+best val loss 3.8919, checkpoint saved to /Users/shran/dev/code/python/MyLLM/checkpoints/stage-05/size/b1-42m/model.pt

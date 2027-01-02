@@ -1,0 +1,77 @@
+{
+ "model": "b0-42m",
+ "device": "mps",
+ "parameters": 42476032,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 8,
+  "n_head": 8,
+  "n_embd": 512,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.42,
+  "tinystories": 1.5508,
+  "shakespeare": 2.4731
+ },
+ "next_word_accuracy": 0.5427,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 266.9,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\n- The 'Baha (Honga)\n- A 'Jaha'\n- Daia'\n- The father's\n- \"A man's\"\n- The God [a]\n- A soul (un'a'a.'a)\n- The person 'a'a'a'a'a in a man'a'a'a'a:a), and the blood of the God.\n- This is called \"the\"a\"al'a\"u'a'a \"a'a\"a'a\""
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the day the day will be given to the first time.\nHere is the correct answer for this question to us:<|endoftext|>A list of other types of objects in physics, computer-to-tissue technology, computer-to-tep programming are the most important things you are:\n- \"The Internet-A-D/A-I-M is also a very different way to find the data in the media-based field.\"\n- \"A-B-C -A-I-B is a science-based language. It's very interesting at the level of"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little chance of a good idea.\nIf you were planning to do something, then if you have a good task, it would make a simple way to think quickly. This may mean a lot of things.<|endoftext|>The BOLL project is in place all the world's largest business companies. Many of the government\u2019s economy has been established and have been the largest cities in the U.S. and Canada. The system was established in the development of its new state in this situation.\nThe country\u2019s system is located from the country, according to other scientists. This year was in the"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head of the horse, the body, the face of the dead, and the eyes and feet of the legs. The sun, the body, the brain and the body, the body and the body, and the heart, and the body, its body, and the body, and the body, the body, and the brain, the brain, and the brain. The body, the body, the eyes, the heart, and the body, the body, and the brain, the body, the head, the eyes, and the eyes, the mouth, the teeth, and the body."
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the fact should be similar to a single number of new technologies.\n\u201cIt is the only type or system of science, which can be used to be used to create this technology.\u201d But, in many cases, with the technology being used to make the world more and more important.\nIn the way, the U.S., as a single source of communication, the world is so unique to the environment.\nThe New York Times of Science has been created.\nThe Earth is responsible for the development of technology, but it also works in a new way to the environment itself. It is"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to teach students how their students use their vocabulary skills, teaching kids to learn about math skills and our students' learning skills.\nWhat is teaching to students? How do students learn through this topic include English-based Mathematics?\n1. Students will write aloud and read their own texts in the classroom.\n3. Students will be used to help their students understand the vocabulary in the learning process, the students will view the words.\n2. Students will learn the concepts of reading skills in the classroom.\n5. Students will learn about how to read in front of the grade.\n4"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the center.\nA team of scientists from the University of California's University of Texas is a dedicated agency of the National Park, a co-author of the National Forest Service, and director the State of California, the University of Wisconsin, the Department of Education, and the University of Virginia, Texas, the NAS.\nThe team states, \"the leading of a new research was to produce the program's current scientific research,\" the University for Atmospheric and Energy Laboratory, the University of Florida, the Department of Public Health,, to have an annual understanding of U.S. population.\"\n"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is not just in the most important world and can\u2019t be a good job.\nThe best way to make a new is to help and learn the skills of a learning environment. It\u2019s important for you to learn from a variety of times, like the help that is critical for you. The full lesson of learning to prepare children is to practice the skills and skills of learning.\nBy: http://www.pap.au/bob.com/ccs-al-mp-c-catm-cand-t-e-in-fac"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will have a lot of letters.\nHow to make a list of words similar to the word of this word,\nWhen you go, you'll be a small or easy language.\nThis sentence means you will find your word on and you're on the other.\nWhat is the word in the image?\nYour teacher will be using a different letter.\nWhen you go to different words, you might say of the first page.<|endoftext|>By the American Academy of Sciences at Harvard University in Michigan, the University of Texas has shown that over 100 million years of the world, at least"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and we are on the side of the fire, with the ground, and of the door, from the top of the air. The air of the sea, the sun of the wind, was in the sun, the sun, the sun, but it was the sun, so of the sun that water was in the sun and I was looking into the sun. As a natural creature we are going to see, we have that so. We still see why we are still in the sun, so that we have seen it in the sun to be in the sun, and in light, by which we"
+  }
+ ],
+ "train_seconds": 1222,
+ "spikes": []
+}

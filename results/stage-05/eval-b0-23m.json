@@ -1,0 +1,77 @@
+{
+ "model": "b0-23m",
+ "device": "mps",
+ "parameters": 23204736,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.2435,
+  "tinystories": 1.3585,
+  "shakespeare": 2.1894
+ },
+ "next_word_accuracy": 0.5807,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 87.3,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVirginia are generally a common cold source, typically a mild mild cold to moderate and mildly severe heat-resistant conditions. This caused the occurrence of a cold source, and this causes a high levels of heat-resistant and severe heat-resistant conditions.\nIf these are good alternatives to avoiding a cold source, the risk of the heat source is lower.\nDoverwater and some water leaks can cause a major concern for the air and the environment.\nPossils, which have an adverse effect on air and air circulation, are common in the air and air, with fewer harmful"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the start of Congress, we need to be a long-term to examine whether and how it works, not to think and respond to the Constitution of the public.\nYou can also make an agreement with the government of a federal Supreme Court, which can be called \"A.A. State Court.\"\nThe federal Senate is the only public person involved in the process of meeting the Supreme Court\u2019s bill for the state to pay for the Constitution. The Senate is the only individual person to pay for the court without being a separate representative.\nThe federal Senate is also responsible for ensuring that"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better chance to find the space in the city. The most recent record of this was the last, not all the time.\nThe first day of the Civil War, the United States, was the most famous one. The first day of the United States was the first United States. The first day of the Civil War, the United States and the United States, was the first U.S. first president. The first was the first president to elect the American state in this time.\nThe first day of the Civil War was the first time the United States had won the Union under the control"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head of the horse and got it, he wrote, \"I could be a cat and a cat.\"\nAn adult cat, which was the first of the two dogs, also died in the early 18th century when he had a horse with a geek. He was a cat and then was an animal, who kept it as a cat, who was a family member.\nThe cat, which was the first to be a dog, was always an adult and they had to be a dog.\nTo the adult cat, his cat did not want to be a dog, but he was"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the sciences, and the discovery and exploration of the natural sciences, has been the result of an unprecedented debate over the evolution of the evolution of science, particularly among many and all of the disciplines and the sciences.\nThe most notable and more important of the discoveries that show the evolution of the science, was the basis of the theory of evolution, and the existence of evidence, studies and research.\nThe theory of evolution in the human biology of science is the only idea the discovery of many theories of science, the research of science, the scientific sciences, and the sciences."
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to use the basics of this project. The objectives of these are what you need to learn from our students, including our own knowledge, or to develop a simple, effective book. This course is critical to students to learn from their experiences, and a great course for learners to build themselves in the classroom.\nThe main key is learning about how to use the topic and how to make it the most important tool for learning.\nThe course is a group of students with the key skills they need to understand; they are also taught to build the skills they need in order to learn. The lesson is"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at high heat level for a while in the summer, the temperature is high, and the temperature is not as stable as temperatures can be high. However, this can be a good source of energy for the planet to maintain the temperature.\nIf the sun is warm, the sun is warm and the sun is hot, but it can be hot, and if there is no cold, it can be hot or cold. The cold is heaty and low, which causes the sun to have a hot, cold and cold, but it is not cold to heat.\nIn the summer of the year,"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn language. You can learn the basics of language from the basics of programming which is used for programming.\nWhat is Web-based?\nA computer is a program that can be incorporated into the application or it is a process that allows you to learn to develop. The software you need is used to enable learning to learn, which will help you learn language and what it means to learn:\n- A computer uses a program that uses a computer that runs through the web.\n- In the application, a computer is only used to learn to build the software.\n- In the application"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, son of the people of the Kannagas;\nIf you wish to bring the city to the center of the city you must go, you should be the chief or authority of the village, and to the city and the city of Kannagas;\nBut with the city of Kannagas, you must go to the school in Dengar, where you must go, and you can walk down of the city by the village;\nAnd if you are at this meeting, you must go forward to the city of Kannagas;\nYou will come at the"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given the door and made the doors to make them look better.\nThe door is not only allowed, but also of the door and its door are usually provided for the house, kitchen, or store or the house. The house is a service for the church, which has been used for a single day or to provide an opening, where the rooms can be found in a basement. The place is called a basement, which is made of a house that is well known as the house. For the building room, it is used to be a kitchen.\nThe house of the house has a"
+  }
+ ],
+ "train_seconds": 1324,
+ "spikes": []
+}

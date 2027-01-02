@@ -1,0 +1,77 @@
+{
+ "model": "b1-42m",
+ "device": "mps",
+ "parameters": 42476032,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 8,
+  "n_head": 8,
+  "n_embd": 512,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1039,
+  "tinystories": 1.2012,
+  "shakespeare": 2.0131
+ },
+ "next_word_accuracy": 0.6047,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 280.9,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVirginia\u2019s first president of the United States, R.F.B.C.\nDARILAW: \u201cKimberly\u2019s\u201d in the 1920s.\nJ.F.A.M: \u201cThe Republic of Mexico\u2019s\u201d is a historical example of the first-class nation of South Africa. \u201cThe Republic of Mexico\u201d was founded in 1936. It represented a time for political progress and social activism.\nPLA: \u201cIn this sense it is true that some of the top tenets of the world have no means to express his"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the office, we must work to take the responsibility for each child to be successful and to improve the performance of their parents and children.\nThe first step is to become a citizen.\nTo be a citizen, you must first come to the office and prepare for and work towards achieving the goals of the whole family.\nA citizen is a person who is a citizen\u2019s right to be a citizen.<|endoftext|>On The Day of the Day, I was born in Chicago, Michigan, about seven weeks ago. By the age of twelve I was living in Chicago and it was the first time"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little chance for a man of the same time to become a doctor and to become a lawyer. The doctor must be a doctor and a doctor and they must be elected to the court, a lawyer of the same time.\nIn the end, the doctor must not be a doctor, but at its most effective level. This can be achieved through a combination of the two, depending on the situation.\nWhat should I do if I\u2019re unable to find a physician and my doctor on my own?\nThe doctor must be sure that the doctor will be able to be an expert in the medical field"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the tree as he grew up in the Garden. He was in turn made a child, and a new child, with a child, appeared in the evening. In the evening, the cat had given up his hand, and he had taken away his father, and they went to the Garden for him, to eat and eat the plant he had started, and the other family moved to the Garden, in the evening, and he became a child, and he married a female, and he lived in a small tree, and the two men became a child.\nWhen the cat moved on the tree,"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe began in the early 20th century and the evolution of modern man's ideas was never possible. It is interesting to study the evolution of the universe before, but not immediately, since the development of the universe.\nBy the late 20th and early 20th centuries, the way we see things we see can be broken down into two major categories, the physical, mental, and physical.\nThe way we view the universe is much as different as the natural world. We see things like a light, a light, a light, a light, and a light. This"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the impact of their time in the classroom using the student\u2019s own academic experiences.\nSchedule an Academic Day for Students\nIn the course, students will be asked to learn how to achieve their level of interest and to make their own choices.\nSchedule the Student\u2019s Year\nThe following lessons will be used for students in the classroom and students in the classroom.\nA student\u2019s learning abilities can be compared to traditional classroom experiences.\nThis lesson will begin with the students\u2019 interests and interests and explore the importance of learning in their abilities.\nSchedule"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level for a time. They are said to have gotten a job in the water supply.\nIn late spring, when they arrived in a few weeks, they started a new boat. They began to explore the sea floor, where they were to explore the sea floor with a boat, and then it began to explore the ocean floor.\nIn late spring, they took their boat to the ocean floor. They collected their boat and used it to gather water. They found a fish, and then it was discovered that they could use it to hunt.\nIn the summer of that year,"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words. You can learn the basics of word recognition. Many people say it is a good idea to practice and learn to read and write. This is a list of the most interesting concepts in the world.\nMoon and Cramus\nThere are many different types of words, such as the sound of a fish sound. The word sound is a bit like a little bit like a ball or a lot like a ball.\nThere are many different kinds of words that are difficult to read. It can be simple to understand and memorize many things.\nMost of the basic concepts in"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you will have a lot of people. And the people who have bought a house will never say that they should be called the family; they will never go out and see what they will say.\nIn order to buy a house, you know, you need three sons. Let\u2019s say that the house and the children will be called the house and the children will give it a book. You can buy an family. But you have to go all the children from the family. I know that the children, in fact, will go about the house. And they will give them a book."
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given the name of the Black Prince, named \u201cThe Woman of the Ranger\u201d.\nIn April, 1824, the White Prince, in which the black Prince was selected, was killed by a black man. In 1828, the white man was killed (as of 1725), a black man with his blue beard. The white man was named \u201cThe Woman of the Ranger\u201d, and the black man, as of 1726.\nThe White Prince was shot to death (to whom he was killed by a black man) in the Battle of Hastings in 1727.\nIn"
+  }
+ ],
+ "train_seconds": 4761,
+ "spikes": []
+}

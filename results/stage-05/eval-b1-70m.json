@@ -1,0 +1,77 @@
+{
+ "model": "b1-70m",
+ "device": "mps",
+ "parameters": 70546560,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 10,
+  "n_head": 10,
+  "n_embd": 640,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1617,
+  "tinystories": 1.2705,
+  "shakespeare": 2.0711
+ },
+ "next_word_accuracy": 0.6093,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 379.8,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVirginia is a city that is home to the country\u2019s population and residents. As of the year 2007, this country was named the world\u2019s third country.\nIn December 2012, the island owner decided to take part in the island\u2019s journey to Hawaii.\nIn March 2011, the island was officially opened to the city of New Mexico.\nThe island was officially completed in 2008.\nThe island was the first country in the world to have its own population, with population growth.\nIn October 2010, the island was renamed its own\nNatalia (IUCN"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the next question, the entire book is important to understand each individual\u2019s own and/or their own identity.\nThis is the time when many people see their own identity as an identity, while others see their unique identity as an identity, or are perceived as identity. However, even if we continue to experience some of these same rights, the issue is that our identity is a different element of identity.<|endoftext|>On the other hand, the American Government recently estimated that 40 million people across the nation are living in the United States. That's not the case. There's no doubt that everyone"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little difficulty and only a few students would be able to go through and write a book.\nThe following words will help students to make a more informed decision using these words in their writing skills.\nThe most common one is as simple as the use, but not limited to, the amount of time needed to write a book. In this way, teachers will learn in a way that the students can use to write a book by using the appropriate amount of time and energy.\nThere are some suggestions for the students to write a book. If the teacher is not writing a book as it is in the"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head as the horse had already been, and the horse was not able to fly on the plane without being attached. The horse, however, would go off from the bottom and the other had to return to the edge of the head.\nThe horse, however, was still more stable and more adaptable to the horse than the horse he had found, and the horse remained the first human.\nA dog, with the arms and legs, had a very good sense and they had no more than a small head. The horse was not really big but one of the other three people, but were only"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution and evolution of the sciences, especially the humanities and other disciplines that evolved into the various sciences or the history of sciences, can have a fascinating and complex history. The history of science and history is not entirely different from it.\nThe most notable of these and other important discoveries is the birth of history, where scientists, historians and historians have become more and more advanced than others. The story of the modern society is more than just a story of human history.\nThe story of the great philosopher Joseph D. Ride, the son of a great philosopher, was born in the late 20"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to use the technique of designing a projector using the technology to create an app that is built in a virtual manner, or to build or build a projector using the app. This lesson will include the students to write the projector\u2019s code and move the idea of the process in another projector. Students will also learn about how to make a projector that is built in a virtual manner. The lesson will also be used for your projector and team members.\n- Teaching an app\n- Using a set of tools\n- Creating a projector that will give your projector a"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level.\nIt is important to remember the fact that there are many plants that are not very important to them, where they can also help remove any other plants that are not healthy.<|endoftext|>There is a great deal of excitement in the history of the new era that it originated at the time of the early American Revolution. Yet most people think of it as a form of revolution in the development of Britain. The American Revolution was the first for anyone to read history in Britain, but the early American Revolution was designed to create, not have any more.\nIn America, the new revolution had"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words. You can find the meaning of another word which is easier to learn.\nThe most important aspect of a language is to learn words. So what is the definition of the term?\n- The meaning of a sentence\n- A sentence\n- The word of a sentence\n- The meaning of a sentence\n- The meaning of the sentence\n- The meaning of a sentence\n- The meaning of a sentence\n- The meaning of a sentence\n- The meaning of a sentence\n- The meaning of a sentence\n- The meaning of a sentence\n- The meaning of a"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the nobles of the Kannian society, have never been a kingsman, but it is not the same as the very same, since the Serekids are the nobles of Kannian society: and the Lans and Agarals are the nobles of the Kannian Empire. What is, they are the most powerful and most powerful of them, but their rulers are like ones, who are of the same importance. They have the advantage of being a king, and are also, of the great qualities of the great kings, and of the great masters, and of"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and was given the door and made the tower of the Lord.\nAfter the cross was set, and the gates were opened, the altar of the Lord, the gate of the Lord, was opened, and the altar.\nAccording to the letter \u201cThe Lord, the king of the Lord\u201d; a passage of the Lord was given with the altar of the Lord, and the altar of the Lord.\nThe Lord was given the altar of the Lord until it was established as the second day of the Lord.\nThe King of the Lord sent to the Lord the Lord, of the Lord, and"
+  }
+ ],
+ "train_seconds": 4498,
+ "spikes": []
+}

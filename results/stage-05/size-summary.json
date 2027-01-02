@@ -1,0 +1,122 @@
+{
+ "budgets": {
+  "b0": "8.72e+15",
+  "b1": "3.49e+16"
+ },
+ "tokens_per_step": 32768,
+ "runs": {
+  "b0-12m": {
+   "budget": "b0",
+   "size": "12m",
+   "parameters": 11602176,
+   "steps": 3504,
+   "tokens": 114819072,
+   "tokens_per_parameter": 9.9,
+   "bits_per_byte": 1.1985,
+   "train_minutes": 25.3,
+   "spikes": 0
+  },
+  "b0-23m": {
+   "budget": "b0",
+   "size": "23m",
+   "parameters": 23204736,
+   "steps": 1734,
+   "tokens": 56819712,
+   "tokens_per_parameter": 2.4,
+   "bits_per_byte": 1.2435,
+   "train_minutes": 22.1,
+   "spikes": 0
+  },
+  "b0-42m": {
+   "budget": "b0",
+   "size": "42m",
+   "parameters": 42476032,
+   "steps": 950,
+   "tokens": 31129600,
+   "tokens_per_parameter": 0.7,
+   "bits_per_byte": 1.42,
+   "train_minutes": 20.4,
+   "spikes": 0
+  },
+  "b0-70m": {
+   "budget": "b0",
+   "size": "70m",
+   "parameters": 70546560,
+   "steps": 575,
+   "tokens": 18841600,
+   "tokens_per_parameter": 0.3,
+   "bits_per_byte": 1.565,
+   "train_minutes": 19.6,
+   "spikes": 0
+  },
+  "b1-12m": {
+   "budget": "b1",
+   "size": "12m",
+   "parameters": 11602176,
+   "steps": 14017,
+   "tokens": 459309056,
+   "tokens_per_parameter": 39.6,
+   "bits_per_byte": 1.1281,
+   "train_minutes": 99.6,
+   "spikes": 0
+  },
+  "b1-23m": {
+   "budget": "b1",
+   "size": "23m",
+   "parameters": 23204736,
+   "steps": 6936,
+   "tokens": 227278848,
+   "tokens_per_parameter": 9.8,
+   "bits_per_byte": 1.0841,
+   "train_minutes": 86.7,
+   "spikes": 0
+  },
+  "b1-42m": {
+   "budget": "b1",
+   "size": "42m",
+   "parameters": 42476032,
+   "steps": 3799,
+   "tokens": 124485632,
+   "tokens_per_parameter": 2.9,
+   "bits_per_byte": 1.1039,
+   "train_minutes": 79.3,
+   "spikes": 0
+  },
+  "b1-70m": {
+   "budget": "b1",
+   "size": "70m",
+   "parameters": 70546560,
+   "steps": 2300,
+   "tokens": 75366400,
+   "tokens_per_parameter": 1.1,
+   "bits_per_byte": 1.1617,
+   "train_minutes": 75.0,
+   "spikes": 0
+  }
+ },
+ "best": {
+  "b0": {
+   "fit": [
+    0.1014908109424421,
+    -3.2747852122847187,
+    27.60839756074556
+   ],
+   "lowest_measured": "12m",
+   "parameters": 10154296,
+   "inside_range": false,
+   "tokens_per_parameter": 14.1
+  },
+  "b1": {
+   "fit": [
+    0.0736848961239405,
+    -2.511568067110756,
+    22.48556199292653
+   ],
+   "lowest_measured": "23m",
+   "parameters": 25206810,
+   "inside_range": true,
+   "tokens_per_parameter": 9.1
+  }
+ },
+ "exponent": 0.656
+}

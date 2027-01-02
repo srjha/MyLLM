@@ -1,0 +1,77 @@
+{
+ "model": "b0-12m",
+ "device": "mps",
+ "parameters": 11602176,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 4,
+  "n_head": 4,
+  "n_embd": 256,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.1985,
+  "tinystories": 1.322,
+  "shakespeare": 2.1642
+ },
+ "next_word_accuracy": 0.5787,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 261.2,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVirginia is a native species of indigenous cultures and has been among the most ancient and historically culturally native species.\nThey are native to the world and are native to the world. They are native to Mexico, including Mexico and Mexico.\nThe names are from the Latin word \u201csang,\u201d meaning \u201ca\u201d which helps to the west of Mexico in a few years.\nThe name refers to the genus of \u201ctri\u201d as it is in Latin. It means \u201cpossibly.\u201d In it, it comes from the Latin word \u201csang\u201d meaning \u201csang\u201d.\nSome"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to the North-West Sea of North Sea, a long-runer of the South Sea of North Sea, one of the largest British naval forces of the North Sea. The naval force brought the South Sea of South-West Sea of South Africa, which was a major force of the South-West Sea of North. The South Sea of North Sea was taken into consideration by the British commander in the South Sea of South Africa, which in turn was the first to establish the North Sea of North Sea of South America, which in 1747 was a major force in the South Sea of South Africa"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little chance of success.\nThe discovery of the discovery of the life of a new society has been seen about the development of a new society and that it has to be found here, a new society with a new society.\n\"The origins of the discovery of social justice and the creation of its existence are extremely important in the future,\" says a senior author of the New York Times.\nAs a first and foremost institution known as the United Nations, the United Nations and the World of the United Nations need it.\nThe first part of the war was that the new society was made up of the"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the head of the horse, let the head of the horse in turn. When he gave the horse it was then turned to a horse.\n- The horse was originally laid in the ground and the horse was originally laid in the place.\n- The horse was first laid in the place of six horse to be laid in the place of the horse, who the horse was the first horse.\n- The horse was the horse\nThe horse was a horse which were the three horses, the horse.\n- The horse was the horse in place of the horse; the horse was the horse, and"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe is a matter of fact.\nAn interesting theory about evolution, for example, is that it is believed that evolution is the universe that is in this world. But it is not a man with the universe. In fact, the universe is composed of the universe through its existence. Because of its existence, it is not known that the universe is based on its existence.\nHow is evolution?\nSynns of evolution\nThe universe is one of the smallest natural entity.\nThe Universe is located in the universe in a number of places.\nThe Universe is composed"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the way to improve their skills. The lessons taught these days are taught in math, art, computer, computer, or math. Students will learn about math, math, math, math, math, science, math and math as a tool. Students will learn how to build themselves in math and mathematics. Students will learn about math, Math, math and math. Students will learn about the math, math, math and math. Students will learn about math in the math and math skills they have learnt. The students will learn about math because they will learn in math as taught. Students will learn"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake level, that\u2019s why the water is so rich.\nSo I don\u2019t think about water water and it\u2019s well worth finding, because it\u2019s a pretty big problem. I found this way out about water.\n\u201cAnd that\u2019s a bit like this,\u201d said the lead researcher. \u201cBut I don\u2019t think tank water.\u201d\nAnother challenge is that water is very rich, because water is a low-cost water quality solution. So it\u2019s important to know your water water, not water, because you can\u2019t even understand that water is"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is not just in the world but like the English language for the French and English language, as they could be a very difficult task.\nThe more you got the language in English, the more you will learn, the more you learn and the more you learn and your language. The more you learn, the quicker you learning to find, the better, the better, and what you need to learn: to become more efficient and more efficient and secure, for that, the less your chances of success, the better the harder it is to develop.\nThe more you learn, the more you learn,"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, you can only pay the money to one person over the years.\nIn order to gain its independence, such a money exchange has been a place of interest.\nFor the good reason, so, we can help:\nAnd, the great money is to help us. Let us know that we are better and better, and we can be better in our lives.\nHere, let us know that our ancestors might have a great money to gain.\nSo, if you are at a good rate, then you can change your money about money to gain your money from the currency, and therefore"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and took her on the bank of the store.\nIt is a little bit more than a good and a bad thing. It is a very important moment in the life of the house, and this is only the place.\nA good thing is to make it an end for one another. Make it the house with the right hand. It is a great thing or a natural part of the house.\nAnd if it can be done in the way of life, it can be done in the house. It is very important to remember to read and practice.\nLet's say, what has happened"
+  }
+ ],
+ "train_seconds": 1517,
+ "spikes": []
+}

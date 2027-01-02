@@ -1,0 +1,77 @@
+{
+ "model": "b1-23m",
+ "device": "mps",
+ "parameters": 23204736,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 6,
+  "n_head": 6,
+  "n_embd": 384,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.0841,
+  "tinystories": 1.1759,
+  "shakespeare": 2.0195
+ },
+ "next_word_accuracy": 0.6107,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 73.1,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVirginia\u2019s public health network has been the site for its health benefits.\n\u201cThey all got their health benefits. They\u2019ve got their health benefits,\u201d says F.E.T.W. Bush, who has a similar mission to his fellow staff member.\n\u201cThey\u2019ve got the health benefits of their health care\u201d said F.E.T.W. Bush, who has a network of the Public Health Network (CNS) in collaboration with the U.S. Department of Health and Human Resources, the Center for Health and Human Services (CNS)"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to write our message, the students need to choose a topic that relates to each other and the main text \u2013 not to mention their own stories but to those who use their own ideas. And then, we can then work on a topic that is really useful for the students and to find information on the topic.\nThe primary point is to have a good knowledge about the topic\u2019s topic. We\u2019re going to put together a lot of resources on the topic, instead of going to the topic, or thinking about the topic and it is going to be a very difficult task.\nHere\u2019"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more comfortable with the situation, but it was much easier to deal with the situation. This time, the new school board was on board. The new students had to be a lot of fun. They had to work in a field that had all the money they needed to spend this year. When the students came home, they decided to buy the classes and do not buy the classes.\nWhat did you know about the whole class? There was no new school board. It was the first of three.\nThe first part of the school board was to be a teacher. They set up"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the same window, then had a slightly flattened head. So suddenly, the cat would appear in a new position, just like that, and it would go off from the bottom.\nThe cat was placed in the window, then got a little more. The cat was the only one who had touched the cat, and in this instance he had to be completely in the right wing. Thus, another cat went out to the right turn, and that was where he got to go.\nIt was a small, dark space, and a small, bright patch of greenish-brown flowers. However,"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the evolution of the universe is a matter of evolution.\nAn interesting subject about evolution, for example, is the evolution of the universe. However, the evolution of the universe may be not entirely random, and many scientists do not. In fact, the evolution of the universe is not a matter of evolution. If we do not know as to how the universe works, then the evolution of the universe is so simple.\nThe universe has a history of evolution as yet unknown. We cannot know the exact origin of the universe, because the universe is a matter of evolution.\nThe universe was first"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn about the importance of their time in developing their understanding of these concepts. One of the most important aspects of their work is that they have the necessary knowledge to develop their knowledge; as a result, they learn basic concepts such as probability and force and a sense of place in which they have the right to learn new ideas.\nI will use 2 lessons in order for them to work. I will also use 10 lessons in order to develop their knowledge. I will also use them as a guide to the concepts of probability.\nThe lesson will be developed through this lesson.\nIn this lesson, students"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the lake, the river\u2019s water flow, and the lake\u2019s water flow is a lot smaller. There are a lot of water resources in the lake, but that doesn\u2019t mean there is no water supply.\nThe lake\u2019s water resources are managed and distributed through the lake. They come from a variety of sources and can be managed for various purposes. But this doesn\u2019t mean they\u2019re too big to be.\nThe lake\u2019s water supply is managed using water, and the total water supply, from water to water is then managed and distributed for different purposes."
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is to learn words from your classmates like the English language. If you\u2019re ready to learn a language, make sure you learn a different language, and be sure to have a good start.\nIf you are having an English speaking problem, do not use the word that is on your board. The word that is in this problem is the student or the writer. If you\u2019re not there, ask the student or a writer for a test, for example, or you\u2019ll be able to read an essay. It\u2019s also important to remember that the student or writer may not know anything"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, who were the people of the land of Judah, who were the fathers of kings, and the sons of kings were the rulers of the land of Judah.\nNow, when the king heard his voice, he heard something about the land of Judah, where he spoke and told him that he would not know if he could. It is not possible for the king to know whether he should be killed, nor should he be honored. Even if he had taken part in the royal family, he could not be killed, or even if he had taken part in the royal family.\nAnother time the king"
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and she opened the door. She found the door with her hands, and she put the door on and the door closed.\nIt was very important to make a room for the boy in the room. She had the room for her head and a piece of furniture. She got to draw a picture of the child with the boy. She was sitting in a room or a cup. It took seven minutes and she had to sit around.\nShe left the room and the door closed. This window was in place and she was holding the door and she had two children. She got the room and she"
+  }
+ ],
+ "train_seconds": 5200,
+ "spikes": []
+}

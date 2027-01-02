@@ -1,0 +1,77 @@
+{
+ "model": "b0-70m",
+ "device": "mps",
+ "parameters": 70546560,
+ "config": {
+  "vocab_size": 32768,
+  "block_size": 1024,
+  "n_layer": 10,
+  "n_head": 10,
+  "n_embd": 640,
+  "dropout": 0.0,
+  "pos": "rope",
+  "norm": "rmsnorm",
+  "mlp": "swiglu",
+  "bias": false,
+  "n_kv_head": null,
+  "rope_theta": 10000.0
+ },
+ "bits_per_byte": {
+  "fineweb-edu": 1.565,
+  "tinystories": 1.7082,
+  "shakespeare": 2.698
+ },
+ "next_word_accuracy": 0.5167,
+ "word_pair_baseline": 0.5327,
+ "questions": 1500,
+ "eval_sets_sha256": {
+  "fineweb-edu": "8c6103ee7b6613c0b3e722f3313fe6068b0920070d340900b6c59b6ceee95cac",
+  "tinystories": "6cf970e801dc7e55b9aab835a071d0a751721cc1eea17bdeb76fd528d69d9bdb",
+  "shakespeare": "81154d79d8d42ff95ac8181845a134f6aa1291596d6559b7098e7e7ecf49eca4"
+ },
+ "seconds": 272.6,
+ "samples": [
+  {
+   "prompt": "ROMEO:\n",
+   "text": "ROMEO:\nVAMER G.A.\nMITUA RENFONES WADER\nUUSITES CROEIRETULE FOR THE HENDAS\nTESWICING:\nUSESIC, CYIRER SADTUMS, SUBIS-BK\nREERETGE CUEDMASIRLY\nROISECT, OENLKERAL,\nWAMVALILU, BNAETL,\nNISING, HURE\nRILINGES:+"
+  },
+  {
+   "prompt": "First Citizen:\nBefore we proceed",
+   "text": "First Citizen:\nBefore we proceed to call to the English \"the World\".\nThe majority of the century is not possible (the United States) to read and do not allow us to use them in the United States.\nTo be able to work with a few of the United States in the United States, the state may be able to reach the United States and the state government. It is a place to make a decision in the community and the government. The next is:\nWe are interested in the United States and the United States, and the government will develop to the international government.\nThe United States has not yet"
+  },
+  {
+   "prompt": "Once upon a time, there was a little",
+   "text": "Once upon a time, there was a little better and more.\nAs the time-solving system is an easy issue, if you have a good solution to your school. When it is important, you can use your money skills and your staff.<|endoftext|>The first step for users is that, \u201ct) is a common problem. Many people are making a lot of time.\n\"What is the right thing we do?\nAs a result, we can take a long way of the day and come back in this community,\u201d said Dr. Anthony Nonger. \u201cThey are not familiar with other health issues as they don\u2019t"
+  },
+  {
+   "prompt": "The cat sat on the",
+   "text": "The cat sat on the same size of the first ten (1.3 times) and the other the most active nature of the next. Of these, this means that the only evidence of the universe is still a time known as the second person, and the time of its death is not the most important way the people are to be seen in the past.\nThe first thing the number of people is the same term in the period of the last century \u2013 this process is the most important part of the child. The first thing that the child has already seen in the world depends to the other man, but is the result"
+  },
+  {
+   "prompt": "The history of science shows that",
+   "text": "The history of science shows that the fact should be discussed and a single American-largest study.\n\u201cIt is possible that every person who are more responsible for their work, but it is also a way to make a high rate of time.\u201d\n\u201cThe people are able to look at more time in the market through the world, especially the child\u2019s or her husband.\u201d They are trying to look on their own lives, and often they are in any way it can be to stay as much as the person will take the problem.\n\u201cThe world is the world in a \u201clife\u201d community that can be a \u201c"
+  },
+  {
+   "prompt": "In this lesson, students will learn",
+   "text": "In this lesson, students will learn to use together to improve this question. The basic way to answer this is to define a single approach of the project, or are they used to perform information between the internet; as a user it should be a key reason to understand something.\nThe best thing to understand is that the computer is in the specific field.\nHow much goes to the problem?\nI'm in the last year, but I hope to know how to write your learning or write in the subject of the program. I think the game has a new business job because I will have in the beginning of the day but I"
+  },
+  {
+   "prompt": "Water boils at",
+   "text": "Water boils at the end of the home.\n\"In the second morning, there are many major types of light and the water is the body of the water that appears to be, that it is not the way it is a bit of the sun, but it would be the same that it can find the way if it is no longer.\"\n\"It is also for it to do that this was another thing to make it, too, so the other thing they had had learned is how a natural matter is, and the human body is, not, to be living.\"\nThe main reason that we look"
+  },
+  {
+   "prompt": "The best way to learn a new language is",
+   "text": "The best way to learn a new language is based on the problem that we like and if the number of activities and methods are likely to be able to make them aware of the problem and the time we are going to get the next part of this, we will then work and our best for our kids to try and to their children and their students to see their children. For example, we will see a good and complete story in order to help them become able to make our students a bit, for that, or you all get their students to read them on the side of the day of a single day.\nMost of the most important things"
+  },
+  {
+   "prompt": "KING HENRY:\nNow, lords,",
+   "text": "KING HENRY:\nNow, lords, like a \u201cdurey name\u201d can be made up.\nIt is like the \u2018stadr' meaning \u201cfose\u201d and \"stou\" of \u201ccilles\u201d \"in\" \"howe, \u201ca\u201d. Thus,\nsub (d. \"a gas-\" is \u201cgam, p.p. (a)\ne) The\nb. the \"kah\", the most part is\na) \"in\" (an), or, which is \"beat to be,\nhr. (e."
+  },
+  {
+   "prompt": "She opened the door and",
+   "text": "She opened the door and ends are more important than the people they are not willing to get back to the world.\nIn the day, the people will feel very easier to make a child feel healthy and difficult to reach their own own.\nWhen the child is using a dog to go, the one who has a time to make it to put to their skin.\nThe best idea is that a person is going to have a good deal, so it is still true why it will be a better chance for their peers.\nAt times it is not to be involved with the child's mental health, but has something"
+  }
+ ],
+ "train_seconds": 1179,
+ "spikes": []
+}
