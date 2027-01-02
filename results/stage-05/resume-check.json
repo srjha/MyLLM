@@ -1,0 +1,21 @@
+{
+ "steps": 200,
+ "killed_after_step": 130,
+ "resumed_from_step": 100,
+ "steps_repeated": 31,
+ "steps_compared": 100,
+ "final_status": "done",
+ "best_val_saved_at_kill": 6.9702,
+ "straight_vs_straight": {
+  "max_loss_difference": 0.010982,
+  "mean_loss_difference": 0.00154,
+  "identical_losses": 0,
+  "max_weight_difference": 0.02703286148607731
+ },
+ "straight_vs_resumed": {
+  "max_loss_difference": 0.007226,
+  "mean_loss_difference": 0.001465,
+  "identical_losses": 0,
+  "max_weight_difference": 0.029090523719787598
+ }
+}

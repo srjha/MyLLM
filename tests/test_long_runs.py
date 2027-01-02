@@ -127,6 +127,24 @@ def test_branching_from_a_kept_state_continues_from_its_step(data_dir, tmp_path)
     assert steps == list(range(10, 15))
 
 
+def test_resuming_from_a_save_at_an_evaluation_gives_the_same_run(data_dir, tmp_path, monkeypatch):
+    """A save that falls on an evaluation step is written after the evaluation, so it holds that evaluation's best
+    loss and random state, and a run resumed from it ends with exactly the weights of a run that never stopped.
+    On the CPU, because a GPU may add up numbers in a different order from one run to the next."""
+    monkeypatch.setattr(train, "pick_device", lambda: "cpu")
+    straight = tmp_path / "a" / "model.pt"
+    train.main(_args(data_dir, straight, "--max-steps", "20", "--keep-every", "10", "--dropout", "0.1"))
+    evals = {m["step"]: m["val"] for m in _lines(straight.parent / "metrics.jsonl") if m.get("eval")}
+    kept = torch.load(straight.parent / "model.state-10.pt", weights_only=False)
+    assert kept["best_val"] == min(evals[0], evals[10])
+    resumed = tmp_path / "b" / "model.pt"
+    train.main(_args(data_dir, resumed, "--max-steps", "20", "--dropout", "0.1",
+                     "--resume-from", str(straight.parent / "model.state-10.pt")))
+    a = torch.load(straight.parent / "model.final.pt", weights_only=False)["model"]
+    b = torch.load(resumed.parent / "model.final.pt", weights_only=False)["model"]
+    assert all(torch.equal(a[k], b[k]) for k in a)
+
+
 def test_a_spike_goes_back_to_the_last_save_with_new_batches(data_dir, tmp_path, monkeypatch):
     calls = {"n": 0}
     real = SpikeGuard.check
@@ -156,3 +174,14 @@ def test_too_many_spikes_stop_the_run(data_dir, tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         train.main(_args(data_dir, out, "--max-steps", "20", "--max-spikes", "2"))
     assert json.loads((out.parent / "run.json").read_text())["status"] == "failed"
+
+
+def test_size_study_parameter_formula_matches_the_model():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+    import size_study
+    for layers, width, heads, _ in size_study.SIZES.values():
+        cfg = GPTConfig(vocab_size=size_study.VOCAB, block_size=size_study.CONTEXT, n_layer=layers, n_head=heads,
+                        n_embd=width, dropout=0.0, pos="rope", norm="rmsnorm", mlp="swiglu", bias=False)
+        with torch.device("meta"):
+            model = GPT(cfg)
+        assert model.num_params() == size_study.params(layers, width)

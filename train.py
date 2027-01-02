@@ -60,6 +60,22 @@ def read_thermal(device):
     return None
 
 
+def device_rng_state(device):
+    """The GPU's own random state, which dropout on the GPU draws from (torch.get_rng_state is the CPU's only)."""
+    if device == "cuda":
+        return torch.cuda.get_rng_state()
+    if device == "mps":
+        return torch.mps.get_rng_state()
+    return None
+
+
+def set_device_rng_state(device, state):
+    if device == "cuda":
+        torch.cuda.set_rng_state(state.cpu())
+    elif device == "mps":
+        torch.mps.set_rng_state(state.cpu())
+
+
 def build_config(args, vocab_size):
     shape = dict(PRESETS[args.preset])
     for key, value in (("n_layer", args.layers), ("n_embd", args.width), ("n_head", args.heads),
@@ -140,7 +156,7 @@ def main(argv=None):
         save_atomic({
             "model": model.state_dict(), "optimizer": opt.state_dict(), "config": asdict(cfg),
             "step": step, "best_val": best_val, "rng": torch.get_rng_state(), "batch_rng": batch_rng.get_state(),
-            "spike_guard": guard.state_dict() if guard else None,
+            "spike_guard": guard.state_dict() if guard else None, "device_rng": device_rng_state(device),
         }, state_path)
 
     def load_state(path, restore_batches=True):
@@ -151,6 +167,8 @@ def main(argv=None):
         model.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])
         torch.set_rng_state(state["rng"].cpu())
+        if state.get("device_rng") is not None:
+            set_device_rng_state(device, state["device_rng"])
         if restore_batches and "batch_rng" in state:
             batch_rng.set_state(state["batch_rng"].cpu())
         if guard and state.get("spike_guard"):
@@ -179,7 +197,7 @@ def main(argv=None):
         metrics.flush()
 
     def on_eval(step, losses):
-        nonlocal best_val
+        nonlocal best_val, pending
         thermal = read_thermal(device)
         print(f"step {step}: train {losses['train']:.4f}, val {losses['val']:.4f} ({time.time() - t0:.0f}s)"
               + (f" [{thermal}]" if thermal else ""), flush=True)
@@ -190,17 +208,30 @@ def main(argv=None):
             save_atomic({"model": model.state_dict(), "config": asdict(cfg)}, args.out)
         write_run(step=step, last_eval={"step": step, "train": losses["train"], "val": losses["val"]},
                   best_val=best_val, thermal=thermal)
+        if step == pending:
+            checkpoint(step)
+
+    pending = None  # a save that waits for the evaluation at the same step
+
+    def checkpoint(done):
+        save_state(done)
+        write_run(step=done)
+        if args.keep_every and done % args.keep_every == 0:
+            shutil.copyfile(state_path, f"{stem}.state-{done}.pt")
 
     def on_metrics(step, m):
+        nonlocal pending
         log({"step": step, "time": round(time.time(), 2),
              **{k: round(v, 6) if isinstance(v, float) else v for k, v in m.items()}})
         done = step + 1  # steps completed; resuming from this state starts at step `done`
         keep = args.keep_every and done % args.keep_every == 0
         if done % args.save_every == 0 or done == args.max_steps or keep:
-            save_state(done)
-            write_run(step=done)
-        if keep:
-            shutil.copyfile(state_path, f"{stem}.state-{done}.pt")
+            # If an evaluation comes next, save after it, so the saved state has that evaluation's best loss and
+            # random state, and a resumed run, which skips its first evaluation, carries on exactly.
+            if done % args.eval_interval == 0 or done == args.max_steps:
+                pending = done
+            else:
+                checkpoint(done)
 
     write_run()
     step = start_step
